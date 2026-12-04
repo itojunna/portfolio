@@ -3,66 +3,306 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE 03 — WEB STUDY 03 | PORTFOLIO</title>
+  <title>CODE 01 — INTERACTIVE WEB ARCHIVE</title>
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* =========================================
+       Code Detail Page: Preview & Live Runner
+       ========================================= */
+    .code-gif-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 16px;
+      margin-bottom: 32px;
+    }
+
+    .code-gif-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .playground-wrap {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-card);
+      margin-bottom: 48px;
+    }
+
+    .playground-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-line);
+      background-color: var(--bg-alt);
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn,
+    .action-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-card);
+      color: var(--heading-navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--heading-navy);
+      color: #fff;
+      border-color: var(--heading-navy);
+    }
+
+    .action-btn.run-btn {
+      background-color: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .action-btn:hover {
+      opacity: 0.85;
+    }
+
+    .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media screen and (min-width: 1024px) {
+      .playground-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .code-pane {
+      border-bottom: 1px solid var(--border-line);
+      background-color: #18202c;
+      color: #f4f1ea;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .code-pane {
+        border-bottom: none;
+        border-right: 1px solid var(--border-line);
+      }
+    }
+
+    .pane-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #aeb7c4;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .code-editor {
+      width: 100%;
+      min-height: 340px;
+      padding: 16px;
+      border: none;
+      resize: vertical;
+      background-color: #18202c;
+      color: #f4f1ea;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      outline: none;
+    }
+
+    .code-editor.hidden {
+      display: none;
+    }
+
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+    }
+
+    .preview-pane .pane-label {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .live-frame {
+      width: 100%;
+      min-height: 340px;
+      height: 100%;
+      border: none;
+      background-color: #fff;
+    }
+  </style>
 </head>
 <body>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary Navigation">
         <a href="../index.html#film">01 FILM</a>
         <a href="../index.html#motion-3d">02 MOTION &amp; 3D</a>
-        <a href="../index.html#graphic">03 GRAPHIC</a>
-        <a href="../index.html#code">04 CODE</a>
+        <a href="../index.html#code">03 CODE</a>
         <a href="../index.html#about">ABOUT</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="detail-hero">
       <div class="container">
-        <a href="../index.html#code" class="back-link">&larr; BACK TO CODE &amp; WEB</a>
-        <span class="section-index">[04 // VS CODE PROJECT — 03]</span>
-        <h1 class="detail-title">WEB STUDY 03</h1>
-        <div class="media-placeholder ratio-browser">
-          <span class="placeholder-label">CODE 03 — FULL SCREENSHOT</span>
+        <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
+        <div class="work-meta">
+          <span>CODE — 01</span>
+          <span>HTML / CSS / JAVASCRIPT</span>
+        </div>
+        <h1 class="detail-title">INTERACTIVE WEB ARCHIVE</h1>
+        <p class="detail-overview">
+          完成形のサムネイルGIFと、実際のソースコード（HTML / CSS / JS）を掲載しています。下のエディタは書き換えて「RUN ▶」を押すとその場で動作を確認できます。
+        </p>
+
+        <!-- 1. 完成形サムネイル GIF -->
+        <div class="code-gif-wrap">
+          <div class="media-placeholder ratio-browser">
+            <!-- 実際のGIF画像を入れるときは下のspanを消してimgタグを使う -->
+            <!-- <img src="../img/code-01.gif" alt="CODE 01 完成形プレビューGIF"> -->
+            <span class="placeholder-label">COMPLETED DEMO GIF [../img/code-01.gif]</span>
+          </div>
+          <div class="code-gif-caption">
+            <span>CAPTURED OUTPUT // LOOP GIF</span>
+            <span>60FPS / RESPONSIVE UI</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- 2. ソースコード ＆ ライブ実行エリア -->
     <section class="detail-body">
       <div class="container">
+        <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
+
+        <div class="playground-wrap">
+          <div class="playground-bar">
+            <div class="code-tabs">
+              <button type="button" class="tab-btn active" data-target="html">HTML</button>
+              <button type="button" class="tab-btn" data-target="css">CSS</button>
+              <button type="button" class="tab-btn" data-target="js">JS</button>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
+              <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
+            </div>
+          </div>
+
+          <div class="playground-grid">
+            <!-- コード表示・編集側 -->
+            <div class="code-pane">
+              <div class="pane-label">
+                <span id="currentFileLabel">index.html</span>
+                <span>EDITABLE</span>
+              </div>
+
+              <!-- ここに作品ごとのHTMLコードを入れる -->
+              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="demo-box">
+  <p class="tag">INTERACTIVE DEMO</p>
+  <h2>CLICK TO PULSE</h2>
+  <button id="pulseBtn">TRIGGER MOTION</button>
+</div></textarea>
+
+              <!-- ここに作品ごとのCSSコードを入れる -->
+              <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #152238;
+  color: #efe8da;
+  font-family: monospace;
+}
+.demo-box {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid #c84b28;
+  transition: transform 0.3s ease;
+}
+.demo-box.active {
+  transform: scale(1.08);
+}
+button {
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #c84b28;
+  color: #fff;
+  border: none;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+}</textarea>
+
+              <!-- ここに作品ごとのJSコードを入れる -->
+              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const btn = document.getElementById('pulseBtn');
+const box = document.querySelector('.demo-box');
+
+btn.addEventListener('click', () => {
+  box.classList.toggle('active');
+});</textarea>
+            </div>
+
+            <!-- 実行結果プレビュー側 -->
+            <div class="preview-pane">
+              <div class="pane-label">
+                <span>LIVE OUTPUT</span>
+                <span>SANDBOXED IFRAME</span>
+              </div>
+              <iframe id="livePreview" class="live-frame" title="Live Code Output" sandbox="allow-scripts"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 解説・仕様 -->
         <div class="detail-grid">
           <div>
-            <h2 class="detail-heading">DEVELOPMENT NOTES</h2>
+            <h2 class="detail-heading">[CONCEPT &amp; IMPLEMENTATION]</h2>
             <p class="detail-paragraph">
-              Dummy description for VS Code Project 03. Explain the layout concept, semantic HTML structure, and CSS styling techniques.
+              ここに作品のコンセプトや実装のポイントを書きます。上の「HTML / CSS / JS」タブを切り替えてコードを確認でき、数値を書き換えて「RUN ▶」を押すと右側の画面に即座に反映されます。
             </p>
           </div>
           <div>
-            <h2 class="detail-heading">TECHNICAL SPECS</h2>
+            <h2 class="detail-heading">[TECH STACK]</h2>
             <ul class="spec-list">
-              <li><span>STACK</span><span>HTML5 / CSS3</span></li>
+              <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
+              <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
               <li><span>EDITOR</span><span>VISUAL STUDIO CODE</span></li>
-              <li><span>YEAR</span><span>2026</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="detail-gallery">
-          <div class="media-placeholder ratio-browser">
-            <span class="placeholder-label">CODE 03 — DETAIL 01</span>
-          </div>
-          <div class="media-placeholder ratio-browser">
-            <span class="placeholder-label">CODE 03 — DETAIL 02</span>
-          </div>
-        </div>
-
-        <nav class="detail-nav">
-          <a href="code-02.html">&larr; PREV: CODE PROJECT 02</a>
-          <a href="code-04.html">NEXT: CODE PROJECT 04 &rarr;</a>
+        <!-- 前後の作品ナビ -->
+        <nav class="detail-nav" aria-label="Project Navigation">
+          <a href="../index.html#code">&larr; ALL CODE WORKS</a>
+          <a href="code-02.html">NEXT: CODE 02 &rarr;</a>
         </nav>
       </div>
     </section>
@@ -74,5 +314,79 @@
       <span>CONTACT // YOUR.EMAIL@EXAMPLE.COM</span>
     </div>
   </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const editors = {
+      html: document.getElementById('code-html'),
+      css: document.getElementById('code-css'),
+      js: document.getElementById('code-js')
+    };
+    const fileNames = {
+      html: 'index.html',
+      css: 'style.css',
+      js: 'script.js'
+    };
+    const currentFileLabel = document.getElementById('currentFileLabel');
+    const livePreview = document.getElementById('livePreview');
+    const runBtn = document.getElementById('runBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    let activeLang = 'html';
+
+    // タブ切り替え
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeLang = tab.dataset.target;
+        currentFileLabel.textContent = fileNames[activeLang];
+
+        Object.keys(editors).forEach(key => {
+          editors[key].classList.toggle('hidden', key !== activeLang);
+        });
+      });
+    });
+
+    // コード実行（iframeに流し込んで描画）
+    function runCode() {
+      const html = editors.html.value;
+      const css = editors.css.value;
+      const js = editors.js.value;
+
+      const srcDoc = `
+        <!DOCTYPE html>
+        <html lang="ja">
+        <head>
+          <meta charset="UTF-8">
+          <style>${css}</style>
+        </head>
+        <body>
+          ${html}
+          <script>${js}<\/script>
+        </body>
+        </html>
+      `;
+      livePreview.srcdoc = srcDoc;
+    }
+
+    // コピーボタン
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editors[activeLang].value);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'COPIED!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 1500);
+      } catch (err) {
+        alert('コピーに失敗しました');
+      }
+    });
+
+    runBtn.addEventListener('click', runCode);
+
+    // 初期表示時に1回実行
+    runCode();
+  </script>
 </body>
 </html>

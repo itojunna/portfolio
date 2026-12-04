@@ -60,6 +60,16 @@ video {
   display: block;
   max-width: 100%;
   width: 100%;
+  height: auto;
+}
+
+/* アスペクト比枠やカード内のメディアは枠いっぱいにフィットさせる */
+.media-placeholder img,
+.media-placeholder video,
+.film-item > img,
+.film-item > video,
+.card > img,
+.card > video {
   height: 100%;
   object-fit: cover;
 }
@@ -184,9 +194,11 @@ video {
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.media-placeholder:hover {
-  border-color: var(--heading-navy);
-  background-color: #cfc3ac;
+@media (hover: hover) {
+  .media-placeholder:hover {
+    border-color: var(--heading-navy);
+    background-color: #cfc3ac;
+  }
 }
 
 .placeholder-label {
@@ -284,7 +296,8 @@ video {
   gap: 20px;
 }
 
-.mt-grid {
+.mt-grid,
+.about-content .tools-grid {
   margin-top: 20px;
 }
 
@@ -429,9 +442,9 @@ video {
 }
 
 /* =========================================
-7. Tablet & Up (width >= 768px)
+   7. Tablet & Up (min-width: 768px)
    ========================================= */
-@media screen and (width >= 768px) {
+@media screen and (min-width: 768px) {
   .container {
     padding: 0 24px;
   }
@@ -526,9 +539,9 @@ video {
 }
 
 /* =========================================
-8. Desktop (width >= 1024px)
+   8. Desktop (min-width: 1024px)
    ========================================= */
-@media screen and (width >= 1024px) {
+@media screen and (min-width: 1024px) {
   .hero {
     padding: 72px 0 96px;
   }
@@ -577,7 +590,7 @@ video {
 }
 
 /* =========================================
-9. Card Hover Link & Work Detail Page
+   9. Card Hover Link & Work Detail Page
    ========================================= */
 .card-link {
   display: block;
@@ -591,11 +604,13 @@ video {
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-.card-link:hover .film-item,
-.card-link:hover .card,
-.card-link:hover .poster-frame {
-  transform: translateY(-4px);
-  border-color: var(--accent);
+@media (hover: hover) {
+  .card-link:hover .film-item,
+  .card-link:hover .card,
+  .card-link:hover .poster-frame {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
 }
 
 .view-more {
@@ -691,7 +706,7 @@ video {
   color: var(--accent);
 }
 
-@media screen and (width >= 768px) {
+@media screen and (min-width: 768px) {
   .detail-title {
     font-size: 2.8rem;
   }
@@ -792,14 +807,14 @@ video {
   text-decoration: underline;
 }
 
-@media screen and (width >= 768px) {
+@media screen and (min-width: 768px) {
   .sub-visuals {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 }
 
-@media screen and (width >= 1024px) {
+@media screen and (min-width: 1024px) {
   .visual-showcase {
     gap: 20px;
   }
