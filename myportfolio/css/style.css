@@ -672,7 +672,8 @@ video {
 
 .detail-paragraph {
   font-size: 0.95rem;
-  color: var(--text-main);
+  font-weight: 500;
+  color: #383838;
   line-height: 1.8;
   margin-bottom: 16px;
 }
@@ -714,6 +715,7 @@ video {
   .detail-grid {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 48px;
+    align-items: start;
   }
 
   .detail-gallery {
@@ -751,6 +753,48 @@ video {
 
 .detail-block {
   margin-bottom: 36px;
+}
+
+.detail-block:last-child {
+  margin-bottom: 0;
+}
+
+.detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.detail-list li::before {
+  content: "・";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.detail-list strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #262626;
+  margin-bottom: 4px;
+}
+
+.detail-list .detail-paragraph {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #383838;
+  margin-bottom: 0;
 }
 
 .point-list {
