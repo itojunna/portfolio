@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE 01 — INTERACTIVE WEB ARCHIVE</title>
+  <title>CODE 01 — GESTURE 3D OBJECT</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /* =========================================
@@ -117,7 +117,7 @@
 
     .code-editor {
       width: 100%;
-      min-height: 340px;
+      min-height: 400px;
       padding: 16px;
       border: none;
       resize: vertical;
@@ -136,7 +136,7 @@
     .preview-pane {
       display: flex;
       flex-direction: column;
-      background-color: #ffffff;
+      background-color: #111111;
     }
 
     .preview-pane .pane-label {
@@ -147,10 +147,10 @@
 
     .live-frame {
       width: 100%;
-      min-height: 340px;
+      min-height: 400px;
       height: 100%;
       border: none;
-      background-color: #fff;
+      background-color: #111111;
     }
   </style>
 </head>
@@ -176,11 +176,11 @@
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
         <div class="work-meta">
           <span>CODE — 01</span>
-          <span>HTML / CSS / JAVASCRIPT</span>
+          <span>THREE.JS / MEDIAPIPE HANDS / JS</span>
         </div>
-        <h1 class="detail-title">INTERACTIVE WEB ARCHIVE</h1>
+        <h1 class="detail-title">GESTURE 3D OBJECT</h1>
         <p class="detail-overview">
-          完成形のサムネイルGIFと、実際のソースコード（HTML / CSS / JS）を掲載しています。下のエディタは書き換えて「RUN ▶」を押すとその場で動作を確認できます。
+          Webカメラで認識した手の形に応じて、3Dオブジェクト（球体・三角錐・立方体）がなめらかに変化するインタラクティブ作品です。コードの編集や「RUN ▶」での再実行も可能です。
         </p>
 
         <!-- 1. 完成形サムネイル GIF -->
@@ -192,7 +192,7 @@
           </div>
           <div class="code-gif-caption">
             <span>CAPTURED OUTPUT // LOOP GIF</span>
-            <span>60FPS / RESPONSIVE UI</span>
+            <span>WEBCAM + 3D INTERACTION</span>
           </div>
         </div>
       </div>
@@ -224,50 +224,249 @@
                 <span>EDITABLE</span>
               </div>
 
-              <!-- ここに作品ごとのHTMLコードを入れる -->
-              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="demo-box">
-  <p class="tag">INTERACTIVE DEMO</p>
-  <h2>CLICK TO PULSE</h2>
-  <button id="pulseBtn">TRIGGER MOTION</button>
+              <!-- HTML -->
+              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
+  <div id="container">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="three-canvas"></canvas>
+  </div>
+
+  <div class="info">
+    手の形を変えると3Dオブジェクトが変化します。<br>
+    ✊🏻 <b>手を握る（グー）</b>：球体 ✌🏻 <b>人差し指を立てる</b>：三角錐 ✋🏻 <b>手を開く（パー）</b>：立方体<br>
+    <div id="status" class="badge">認識中</div>
+  </div>
 </div></textarea>
 
-              <!-- ここに作品ごとのCSSコードを入れる -->
+              <!-- CSS -->
               <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
   margin: 0;
-  height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #152238;
-  color: #efe8da;
-  font-family: monospace;
-}
-.demo-box {
-  text-align: center;
-  padding: 24px;
-  border: 1px solid #c84b28;
-  transition: transform 0.3s ease;
-}
-.demo-box.active {
-  transform: scale(1.08);
-}
-button {
-  margin-top: 12px;
-  padding: 10px 18px;
-  background: #c84b28;
+  background: #111;
   color: #fff;
-  border: none;
-  font-family: monospace;
+  font-family: sans-serif;
+}
+
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* カメラ映像と3Dcanvasを重ね合わせるコンテナ */
+#container {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  background: #000;
+}
+
+/* カメラ映像 */
+#video {
+  transform: scaleX(-1); /* 左右反転 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+/* 3D描画用のcanvas */
+#three-canvas {
+  transform: scaleX(-1); /* 映像の反転に合わせる */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* マウス操作を透過 */
+}
+
+.info {
+  margin-top: 15px;
+  color: #aaa;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.badge {
+  display: inline-block;
+  background: #333;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: #4cd137;
   font-weight: bold;
-  cursor: pointer;
+  margin-top: 8px;
 }</textarea>
 
-              <!-- ここに作品ごとのJSコードを入れる -->
-              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const btn = document.getElementById('pulseBtn');
-const box = document.querySelector('.demo-box');
+              <!-- JS -->
+              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 640;
+const height = 480;
 
-btn.addEventListener('click', () => {
-  box.classList.toggle('active');
-});</textarea>
+// --- Three.jsの初期設定 ---
+const canvasElement = document.querySelector("#three-canvas");
+const renderer = new THREE.WebGLRenderer({
+  canvas: canvasElement,
+  alpha: true,
+  antialias: true
+});
+renderer.setPixelRatio(window.devicePixelRatio || 1);
+renderer.setSize(width, height, false);
+
+// シーンとカメラの準備
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, width / height, 1, 1000);
+camera.position.set(0, 0, 800);
+
+// --- 3種類のジオメトリを作成 ---
+const cubeGeo = new THREE.BoxGeometry(160, 160, 160);
+const sphereGeo = new THREE.SphereGeometry(100, 32, 32);
+const coneGeo = new THREE.ConeGeometry(100, 180, 32);
+
+const material = new THREE.MeshNormalMaterial();
+
+const cubeMesh = new THREE.Mesh(cubeGeo, material);
+const sphereMesh = new THREE.Mesh(sphereGeo, material);
+const coneMesh = new THREE.Mesh(coneGeo, material);
+
+cubeMesh.scale.set(0, 0, 0);
+sphereMesh.scale.set(0, 0, 0);
+coneMesh.scale.set(0, 0, 0);
+
+scene.add(cubeMesh);
+scene.add(sphereMesh);
+scene.add(coneMesh);
+
+let currentShape = "none";
+let targetPos = { x: 0, y: 0 };
+
+// --- カメラの取得 ---
+const video = document.getElementById("video");
+const statusEl = document.getElementById("status");
+
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  navigator.mediaDevices.getUserMedia({
+    video: { width: width, height: height, facingMode: "user" },
+    audio: false
+  }).then((stream) => {
+    video.srcObject = stream;
+  }).catch((err) => {
+    if (statusEl) {
+      statusEl.innerText = "カメラを起動できません（権限または環境を確認してください）";
+    }
+    console.warn("getUserMedia error:", err);
+  });
+} else if (statusEl) {
+  statusEl.innerText = "この環境ではカメラが使えません";
+}
+
+// --- MediaPipe Handsによるジェスチャー判定 ---
+if (typeof Hands !== "undefined") {
+  const hands = new Hands({
+    locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+  });
+
+  hands.setOptions({
+    maxNumHands: 1,
+    modelComplexity: 0,
+    minDetectionConfidence: 0.5,
+    minTrackingConfidence: 0.5
+  });
+
+  hands.onResults((results) => {
+    if (!statusEl) return;
+
+    if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
+      const lm = results.multiHandLandmarks[0];
+
+      const isExtended = (tipIdx, pipIdx) => {
+        const tip = lm[tipIdx];
+        const base = lm[pipIdx];
+        const w = lm[0];
+        const dTip = Math.hypot(tip.x - w.x, tip.y - w.y, tip.z - w.z);
+        const dBase = Math.hypot(base.x - w.x, base.y - w.y, base.z - w.z);
+        return dTip > dBase * 1.15;
+      };
+
+      const indexOpen = isExtended(8, 5);
+      const middleOpen = isExtended(12, 9);
+      const ringOpen = isExtended(16, 13);
+      const pinkyOpen = isExtended(20, 17);
+
+      if (!indexOpen && !middleOpen && !ringOpen && !pinkyOpen) {
+        currentShape = "sphere";
+        statusEl.innerText = "✊🏻 球体 (Sphere)";
+      } else if (indexOpen && !middleOpen && !ringOpen && !pinkyOpen) {
+        currentShape = "cone";
+        statusEl.innerText = "✌🏻 三角錐 (Cone)";
+      } else if (indexOpen && middleOpen && ringOpen && pinkyOpen) {
+        currentShape = "cube";
+        statusEl.innerText = "✋🏻 立方体 (Cube)";
+      } else {
+        currentShape = "none";
+        statusEl.innerText = "認識中...";
+      }
+    } else {
+      currentShape = "none";
+      statusEl.innerText = "手を映してください";
+    }
+  });
+
+  if (typeof Camera !== "undefined") {
+    const cameraUtils = new Camera(video, {
+      onFrame: async () => {
+        if (video.paused || video.ended || video.readyState < 2) return;
+        await hands.send({ image: video });
+      },
+      width: width,
+      height: height
+    });
+    cameraUtils.start();
+  }
+}
+
+// --- 毎フレームの描画・イージング・アニメーションループ ---
+function tick() {
+  requestAnimationFrame(tick);
+
+  const targetCubeS = (currentShape === "cube") ? 1.0 : 0.0;
+  const targetSphereS = (currentShape === "sphere") ? 1.0 : 0.0;
+  const targetConeS = (currentShape === "cone") ? 1.0 : 0.0;
+
+  cubeMesh.scale.x += (targetCubeS - cubeMesh.scale.x) * 0.15;
+  cubeMesh.scale.y += (targetCubeS - cubeMesh.scale.y) * 0.15;
+  cubeMesh.scale.z += (targetCubeS - cubeMesh.scale.z) * 0.15;
+
+  sphereMesh.scale.x += (targetSphereS - sphereMesh.scale.x) * 0.15;
+  sphereMesh.scale.y += (targetSphereS - sphereMesh.scale.y) * 0.15;
+  sphereMesh.scale.z += (targetSphereS - sphereMesh.scale.z) * 0.15;
+
+  coneMesh.scale.x += (targetConeS - coneMesh.scale.x) * 0.15;
+  coneMesh.scale.y += (targetConeS - coneMesh.scale.y) * 0.15;
+  coneMesh.scale.z += (targetConeS - coneMesh.scale.z) * 0.15;
+
+  const lerpSpeed = 0.2;
+  [cubeMesh, sphereMesh, coneMesh].forEach(mesh => {
+    mesh.position.x += (targetPos.x - mesh.position.x) * lerpSpeed;
+    mesh.position.y += (targetPos.y - mesh.position.y) * lerpSpeed;
+    mesh.rotation.y += 0.015;
+    mesh.rotation.x += 0.008;
+  });
+
+  renderer.render(scene, camera);
+}
+
+tick();</textarea>
             </div>
 
             <!-- 実行結果プレビュー側 -->
@@ -276,7 +475,12 @@ btn.addEventListener('click', () => {
                 <span>LIVE OUTPUT</span>
                 <span>SANDBOXED IFRAME</span>
               </div>
-              <iframe id="livePreview" class="live-frame" title="Live Code Output" sandbox="allow-scripts"></iframe>
+              <iframe
+                id="livePreview"
+                class="live-frame"
+                title="Live Code Output"
+                sandbox="allow-scripts allow-same-origin"
+                allow="camera"></iframe>
             </div>
           </div>
         </div>
@@ -286,15 +490,15 @@ btn.addEventListener('click', () => {
           <div>
             <h2 class="detail-heading">[CONCEPT &amp; IMPLEMENTATION]</h2>
             <p class="detail-paragraph">
-              ここに作品のコンセプトや実装のポイントを書きます。上の「HTML / CSS / JS」タブを切り替えてコードを確認でき、数値を書き換えて「RUN ▶」を押すと右側の画面に即座に反映されます。
+              MediaPipe Handsで検出した指の開き具合からジェスチャーを判定し、Three.jsのメッシュのスケールをイージングで切り替えるインタラクティブ表現を実装しました。カメラ映像と3Dキャンバスを重ねて表示しています。
             </p>
           </div>
           <div>
             <h2 class="detail-heading">[TECH STACK]</h2>
             <ul class="spec-list">
               <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
+              <li><span>LIBRARY</span><span>THREE.JS / MEDIAPIPE HANDS</span></li>
               <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
-              <li><span>EDITOR</span><span>VISUAL STUDIO CODE</span></li>
             </ul>
           </div>
         </div>
@@ -347,25 +551,59 @@ btn.addEventListener('click', () => {
       });
     });
 
-    // コード実行（iframeに流し込んで描画）
+    // 外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
-      const js = editors.js.value;
+      const js = editors.js.value.replace(/<\/script>/gi, '<\\/script>');
 
-      const srcDoc = `
-        <!DOCTYPE html>
-        <html lang="ja">
-        <head>
-          <meta charset="UTF-8">
-          <style>${css}</style>
-        </head>
-        <body>
-          ${html}
-          <script>${js}<\/script>
-        </body>
-        </html>
-      `;
+      const srcDoc = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>${css}<\/style>
+<\/head>
+<body>
+  ${html}
+  <div id="runner-error" style="color:#ff6b6b;font-family:monospace;font-size:12px;padding:8px 12px;white-space:pre-wrap;"><\/div>
+  <script>
+    (function () {
+      const errBox = document.getElementById("runner-error");
+      function showError(msg) {
+        if (errBox) errBox.textContent += msg + "\\n";
+      }
+      window.addEventListener("error", function (e) {
+        showError("Error: " + (e.message || e));
+      });
+
+      function loadScript(src, callback) {
+        const s = document.createElement("script");
+        s.src = src;
+        s.crossOrigin = "anonymous";
+        s.onload = callback;
+        s.onerror = function () {
+          showError("スクリプトの読み込みに失敗しました: " + src);
+        };
+        document.body.appendChild(s);
+      }
+
+      loadScript("https://unpkg.com/three@0.137.4/build/three.min.js", function () {
+        loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js", function () {
+          loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js", function () {
+            try {
+              ${js}
+            } catch (e) {
+              showError("実行エラー: " + e.message);
+            }
+          });
+        });
+      });
+    })();
+  <\/script>
+<\/body>
+<\/html>`;
+
       livePreview.srcdoc = srcDoc;
     }
 

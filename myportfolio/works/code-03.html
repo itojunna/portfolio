@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE 01 — INTERACTIVE WEB ARCHIVE</title>
+  <title>CODE — REACT TIC-TAC-TOE</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /* =========================================
@@ -117,7 +117,7 @@
 
     .code-editor {
       width: 100%;
-      min-height: 340px;
+      min-height: 400px;
       padding: 16px;
       border: none;
       resize: vertical;
@@ -147,10 +147,10 @@
 
     .live-frame {
       width: 100%;
-      min-height: 340px;
+      min-height: 400px;
       height: 100%;
       border: none;
-      background-color: #fff;
+      background-color: #ffffff;
     }
   </style>
 </head>
@@ -175,24 +175,23 @@
       <div class="container">
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
         <div class="work-meta">
-          <span>CODE — 01</span>
-          <span>HTML / CSS / JAVASCRIPT</span>
+          <span>CODE — REACT</span>
+          <span>REACT / JSX / BABEL STANDALONE</span>
         </div>
-        <h1 class="detail-title">INTERACTIVE WEB ARCHIVE</h1>
+        <h1 class="detail-title">TIC-TAC-TOE (REACT)</h1>
         <p class="detail-overview">
-          完成形のサムネイルGIFと、実際のソースコード（HTML / CSS / JS）を掲載しています。下のエディタは書き換えて「RUN ▶」を押すとその場で動作を確認できます。
+          React（JSX）で作成した三目並べ（Tic-Tac-Toe）を、ビルド不要のライブ実行プレイグラウンド上で動かせるようにしたページです。JSXやCSSを書き換えて「RUN ▶」を押すと即座に反映されます。
         </p>
 
         <!-- 1. 完成形サムネイル GIF -->
         <div class="code-gif-wrap">
           <div class="media-placeholder ratio-browser">
-            <!-- 実際のGIF画像を入れるときは下のspanを消してimgタグを使う -->
-            <!-- <img src="../img/code-01.gif" alt="CODE 01 完成形プレビューGIF"> -->
-            <span class="placeholder-label">COMPLETED DEMO GIF [../img/code-01.gif]</span>
+            <!-- <img src="../img/code-tictactoe.gif" alt="TIC-TAC-TOE 完成形プレビューGIF"> -->
+            <span class="placeholder-label">COMPLETED DEMO GIF [../img/code-tictactoe.gif]</span>
           </div>
           <div class="code-gif-caption">
             <span>CAPTURED OUTPUT // LOOP GIF</span>
-            <span>60FPS / RESPONSIVE UI</span>
+            <span>REACT UI / INTERACTIVE GAME</span>
           </div>
         </div>
       </div>
@@ -206,9 +205,9 @@
         <div class="playground-wrap">
           <div class="playground-bar">
             <div class="code-tabs">
-              <button type="button" class="tab-btn active" data-target="html">HTML</button>
+              <button type="button" class="tab-btn active" data-target="html">JSX / HTML</button>
               <button type="button" class="tab-btn" data-target="css">CSS</button>
-              <button type="button" class="tab-btn" data-target="js">JS</button>
+              <button type="button" class="tab-btn" data-target="js">APP LOGIC</button>
             </div>
             <div style="display: flex; gap: 8px;">
               <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
@@ -220,63 +219,31 @@
             <!-- コード表示・編集側 -->
             <div class="code-pane">
               <div class="pane-label">
-                <span id="currentFileLabel">index.html</span>
+                <span id="currentFileLabel">App.jsx</span>
                 <span>EDITABLE</span>
               </div>
 
-              <!-- ここに作品ごとのHTMLコードを入れる -->
-              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="demo-box">
-  <p class="tag">INTERACTIVE DEMO</p>
-  <h2>CLICK TO PULSE</h2>
-  <button id="pulseBtn">TRIGGER MOTION</button>
-</div></textarea>
+              <!-- HTML / Root Mount -->
+              <textarea id="code-html" class="code-editor" spellcheck="false"></textarea>
 
-              <!-- ここに作品ごとのCSSコードを入れる -->
-              <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
-  margin: 0;
-  height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #152238;
-  color: #efe8da;
-  font-family: monospace;
-}
-.demo-box {
-  text-align: center;
-  padding: 24px;
-  border: 1px solid #c84b28;
-  transition: transform 0.3s ease;
-}
-.demo-box.active {
-  transform: scale(1.08);
-}
-button {
-  margin-top: 12px;
-  padding: 10px 18px;
-  background: #c84b28;
-  color: #fff;
-  border: none;
-  font-family: monospace;
-  font-weight: bold;
-  cursor: pointer;
-}</textarea>
+              <!-- CSS -->
+              <textarea id="code-css" class="code-editor hidden" spellcheck="false"></textarea>
 
-              <!-- ここに作品ごとのJSコードを入れる -->
-              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const btn = document.getElementById('pulseBtn');
-const box = document.querySelector('.demo-box');
-
-btn.addEventListener('click', () => {
-  box.classList.toggle('active');
-});</textarea>
+              <!-- JS (React / JSX) -->
+              <textarea id="code-js" class="code-editor hidden" spellcheck="false"></textarea>
             </div>
 
             <!-- 実行結果プレビュー側 -->
             <div class="preview-pane">
               <div class="pane-label">
                 <span>LIVE OUTPUT</span>
-                <span>SANDBOXED IFRAME</span>
+                <span>REACT + BABEL</span>
               </div>
-              <iframe id="livePreview" class="live-frame" title="Live Code Output" sandbox="allow-scripts"></iframe>
+              <iframe
+                id="livePreview"
+                class="live-frame"
+                title="Live Code Output"
+                sandbox="allow-scripts allow-same-origin"></iframe>
             </div>
           </div>
         </div>
@@ -286,15 +253,15 @@ btn.addEventListener('click', () => {
           <div>
             <h2 class="detail-heading">[CONCEPT &amp; IMPLEMENTATION]</h2>
             <p class="detail-paragraph">
-              ここに作品のコンセプトや実装のポイントを書きます。上の「HTML / CSS / JS」タブを切り替えてコードを確認でき、数値を書き換えて「RUN ▶」を押すと右側の画面に即座に反映されます。
+              Reactで構築した三目並べを、ビルド不要のプレイグラウンド（iframe）上でBabel Standaloneを使ってそのまま動かせるようにしました。独自のApp.jsxやCSSに差し替えるときは、「APP LOGIC」や「CSS」タブの中身を書き換えて「RUN ▶」を押してください。
             </p>
           </div>
           <div>
             <h2 class="detail-heading">[TECH STACK]</h2>
             <ul class="spec-list">
               <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
-              <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
-              <li><span>EDITOR</span><span>VISUAL STUDIO CODE</span></li>
+              <li><span>FRAMEWORK</span><span>REACT / VITE</span></li>
+              <li><span>RUNNER</span><span>BABEL STANDALONE + REACT UMD</span></li>
             </ul>
           </div>
         </div>
@@ -324,14 +291,140 @@ btn.addEventListener('click', () => {
     };
     const fileNames = {
       html: 'index.html',
-      css: 'style.css',
-      js: 'script.js'
+      css: 'App.css',
+      js: 'App.jsx'
     };
     const currentFileLabel = document.getElementById('currentFileLabel');
     const livePreview = document.getElementById('livePreview');
     const runBtn = document.getElementById('runBtn');
     const copyBtn = document.getElementById('copyBtn');
     let activeLang = 'html';
+
+    // 初期コード（HTML / CSS / React JSX）
+    editors.html.value = '<div id="root"></div>';
+
+    editors.css.value = [
+      'body {',
+      '  margin: 0;',
+      '  background: #efe8da;',
+      '  color: #152238;',
+      '  font-family: sans-serif;',
+      '}',
+      '',
+      '.game {',
+      '  min-height: 100vh;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  gap: 16px;',
+      '  padding: 20px;',
+      '  box-sizing: border-box;',
+      '}',
+      '',
+      '.status {',
+      '  font-size: 16px;',
+      '  font-weight: 700;',
+      '}',
+      '',
+      '.board {',
+      '  display: grid;',
+      '  grid-template-columns: repeat(3, 72px);',
+      '  grid-template-rows: repeat(3, 72px);',
+      '  gap: 6px;',
+      '}',
+      '',
+      '.square {',
+      '  width: 72px;',
+      '  height: 72px;',
+      '  font-size: 28px;',
+      '  font-weight: 700;',
+      '  background: #f7f2e7;',
+      '  color: #152238;',
+      '  border: 1px solid #cfc3ad;',
+      '  cursor: pointer;',
+      '}',
+      '',
+      '.square:hover {',
+      '  border-color: #c84b28;',
+      '}',
+      '',
+      '.reset-btn {',
+      '  padding: 8px 16px;',
+      '  background: #152238;',
+      '  color: #fff;',
+      '  border: none;',
+      '  font-weight: 700;',
+      '  cursor: pointer;',
+      '}'
+    ].join('\n');
+
+    editors.js.value = [
+      'const { useState } = React;',
+      '',
+      'function calculateWinner(squares) {',
+      '  const lines = [',
+      '    [0, 1, 2], [3, 4, 5], [6, 7, 8],',
+      '    [0, 3, 6], [1, 4, 7], [2, 5, 8],',
+      '    [0, 4, 8], [2, 4, 6]',
+      '  ];',
+      '  for (const [a, b, c] of lines) {',
+      '    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {',
+      '      return squares[a];',
+      '    }',
+      '  }',
+      '  return null;',
+      '}',
+      '',
+      'function App() {',
+      '  const [squares, setSquares] = useState(Array(9).fill(null));',
+      '  const [xIsNext, setXIsNext] = useState(true);',
+      '',
+      '  const winner = calculateWinner(squares);',
+      '  const isDraw = !winner && squares.every(Boolean);',
+      '',
+      '  function handleClick(i) {',
+      '    if (squares[i] || winner) return;',
+      '    const next = squares.slice();',
+      '    next[i] = xIsNext ? "X" : "O";',
+      '    setSquares(next);',
+      '    setXIsNext(!xIsNext);',
+      '  }',
+      '',
+      '  function handleReset() {',
+      '    setSquares(Array(9).fill(null));',
+      '    setXIsNext(true);',
+      '  }',
+      '',
+      '  let statusText = `Next player: ${xIsNext ? "X" : "O"}`;',
+      '  if (winner) statusText = `Winner: ${winner}`;',
+      '  else if (isDraw) statusText = "Draw!";',
+      '',
+      '  return (',
+      '    <div className="game">',
+      '      <div className="status">{statusText}</div>',
+      '      <div className="board">',
+      '        {squares.map((val, idx) => (',
+      '          <button',
+      '            key={idx}',
+      '            type="button"',
+      '            className="square"',
+      '            onClick={() => handleClick(idx)}',
+      '          >',
+      '            {val}',
+      '          </button>',
+      '        ))}',
+      '      </div>',
+      '      <button type="button" className="reset-btn" onClick={handleReset}>',
+      '        RESET',
+      '      </button>',
+      '    </div>',
+      '  );',
+      '}',
+      '',
+      'const rootEl = document.getElementById("root");',
+      'ReactDOM.createRoot(rootEl).render(<App />);'
+    ].join('\n');
 
     // タブ切り替え
     tabs.forEach(tab => {
@@ -347,25 +440,30 @@ btn.addEventListener('click', () => {
       });
     });
 
-    // コード実行（iframeに流し込んで描画）
+    // React + Babel Standalone を使って JSX を実行
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
-      const js = editors.js.value;
+      const jsxCode = editors.js.value.replace(/<\/script>/gi, '<\\/script>');
 
-      const srcDoc = `
-        <!DOCTYPE html>
-        <html lang="ja">
-        <head>
-          <meta charset="UTF-8">
-          <style>${css}</style>
-        </head>
-        <body>
-          ${html}
-          <script>${js}<\/script>
-        </body>
-        </html>
-      `;
+      const srcDoc = '<!DOCTYPE html>' +
+        '<html lang="ja">' +
+        '<head>' +
+          '<meta charset="UTF-8">' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+          '<style>' + css + '<\/style>' +
+        '<\/head>' +
+        '<body>' +
+          html +
+          '<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"><\/script>' +
+          '<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"><\/script>' +
+          '<script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script>' +
+          '<script type="text/babel">' +
+            jsxCode +
+          '<\/script>' +
+        '<\/body>' +
+        '<\/html>';
+
       livePreview.srcdoc = srcDoc;
     }
 
