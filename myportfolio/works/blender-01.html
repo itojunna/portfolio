@@ -26,43 +26,80 @@
         <a href="../index.html#motion-3d" class="back-link">&larr; BACK TO MOTION &amp; 3D</a>
         <span class="section-index">[02 // BLENDER — 3D SPACE]</span>
         <h1 class="detail-title">SPATIAL ENVIRONMENT &amp; LIGHTING</h1>
-        <div class="media-placeholder ratio-video">
-          <span class="placeholder-label">BLENDER 3D FINAL RENDER / TURNTABLE [16:9]</span>
+
+        <!-- メインビジュアル -->
+        <div class="media-placeholder ratio-video is-media">
+          <img src="../img/blender/planetary_alignment.PNG" alt="MAIN VISUAL">
         </div>
       </div>
     </section>
 
     <section class="detail-body">
       <div class="container">
+        <!-- 上段：左に目的・プロセス＋小さめ画像＆天体素材 / 右にPROJECT SPECS＆QRコード -->
         <div class="detail-grid">
-          <div>
-            <h2 class="detail-heading">3D PRODUCTION NOTES</h2>
-            <p class="detail-paragraph">
-              Dummy description for the Blender 3D project. Explain scene modeling, procedural shader nodes, and atmospheric lighting setup.
-            </p>
-            <p class="detail-paragraph">
-              Include camera focal length choices, depth of field settings, and rendering optimization details.
-            </p>
+          <!-- 左カラム -->
+          <div class="detail-main-col">
+            <!-- 目的 -->
+            <div class="detail-block">
+              <h3 class="detail-heading">目的</h3>
+              <p class="detail-paragraph">
+                ケプラーの法則に基づく楕円軌道や、天文単位（AU）を基準とした天体間の距離・縮尺を取り入れ、実際の太陽系に近い動きを3D空間上で表現する。制作過程では生成AI（Claude）を活用し、惑星の軌道計算やBlenderでの実装を補助してもらう。
+              </p>
+            </div>
+
+            <!-- 制作プロセス + 小さめに配置する天体素材＆ノード画像 -->
+            <div class="detail-block">
+              <h3 class="detail-heading">ノード調整による質感表現</h3>
+              <p class="detail-paragraph">
+                外部のフリーテクスチャを使用。ノードを調整し、天体ごとの質感や光の当たり方を表現。
+              </p>
+
+              <div class="process-mini-row">
+                <div class="media-placeholder ratio-video is-media is-contain process-node-thumb">
+                  <img src="../img/blender/ノード調整画面.jpg" alt="ノード調整画面">
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- 右カラム：PROJECT SPECS と QRコード -->
           <div>
-            <h2 class="detail-heading">PROJECT SPECS</h2>
-            <ul class="spec-list">
-              <li><span>CATEGORY</span><span>3D ENVIRONMENT / RENDER</span></li>
-              <li><span>RENDER ENGINE</span><span>CYCLES / EEVEE</span></li>
-              <li><span>FOCUS</span><span>MODELING, SHADING, LIGHTING</span></li>
-              <li><span>TOOLS</span><span>BLENDER</span></li>
-              <li><span>YEAR</span><span>2026</span></li>
-            </ul>
+            <div class="detail-block">
+              <h2 class="detail-heading">PROJECT SPECS</h2>
+              <ul class="spec-list">
+                <li><span>制作期間</span><span>2026.06.12-07.29</span></li>
+                <li><span>使用ツール</span><span>Blender / Claude</span></li>
+                <li><span>CATEGORY</span><span>3D ENVIRONMENT / RENDER</span></li>
+                <li><span>RENDER ENGINE</span><span>CYCLES / EEVEE</span></li>
+              </ul>
+            </div>
+
+            <div class="detail-block">
+              <h2 class="detail-heading">WATCH VIDEO (QR / LINK)</h2>
+              <div class="qr-box">
+                <div class="media-placeholder ratio-square">
+                  <span class="placeholder-label">QR CODE<br>[YT / VIMEO / DRIVE]</span>
+                </div>
+                <div class="qr-info">
+                  <p class="qr-note">スマホで読み取るか、リンクから完成動画へ移動できます。</p>
+                  <a href="#" class="video-link-btn">WATCH ON YOUTUBE / VIMEO / DRIVE &rarr;</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <h2 class="detail-heading">WIREFRAME &amp; CLAY VIEW</h2>
-        <div class="detail-gallery">
-          <div class="media-placeholder ratio-video">
-            <span class="placeholder-label">BLENDER — CLAY / LIGHTING PASS</span>
-          </div>
-          <div class="media-placeholder ratio-video">
-            <span class="placeholder-label">BLENDER — WIREFRAME / VIEWPORT</span>
+        <!-- 下段：小さめテキストの参考資料欄 -->
+        <div class="detail-block ref-text-section">
+          <h2 class="detail-heading">REFERENCE / 参考資料</h2>
+          <div class="ref-text-box">
+            <p class="ref-small-text">
+              ・軌道計算：ケプラーの法則（楕円軌道・公転周期）および天文単位（AU）を基準とした天体配置の算出メモ（Claudeによる計算補助・検証）。
+            </p>
+            <p class="ref-small-text">
+              ・テクスチャ・マテリアル：惑星表面用フリーテクスチャ（木星・各惑星マップ）を参照し、プリンシプルBSDF／カラーランプ／バンプ等のノード構成で質感・明暗を調整[cite: 4]。
+            </p>
           </div>
         </div>
 

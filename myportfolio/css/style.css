@@ -108,9 +108,9 @@ video {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(239, 232, 218, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-line);
+  background-color: rgba(239, 232, 218, 0.45);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(207, 195, 173, 0.5);
 }
 
 .header-inner {
@@ -153,8 +153,56 @@ video {
    3. Hero Section (Mobile Base)
    ========================================= */
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: 40px 0 64px;
   border-bottom: 1px solid var(--border-line);
+}
+
+/* ヘッダー裏〜ヒーロー文字背後のテクスチャ（枠なし・フェードアウト） */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+
+  /* 独自画像を使う場合は下の2行を有効化し、下の background-image / background-size を調整 */
+  /* background-image: url("../images/your-texture.jpg"); */
+  /* background-size: cover; background-position: center; */
+
+  /* おすすめテクスチャ：極細方眼グリッド＋フィルム粒子 */
+  background-image:
+    linear-gradient(to right, rgba(21, 34, 56, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 34, 56, 0.06) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  background-size: 32px 32px, 32px 32px, 160px 160px;
+
+  /* 文字の可読性を保つ不透明度（画像差し替え時は 0.12〜0.20 推奨） */
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+
+  /* 四角い枠線が出ないよう下方向へ自然にフェードアウト */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.65) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.65) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-meta {
@@ -247,6 +295,85 @@ video {
 
 .ratio-square {
   aspect-ratio: 1 / 1;
+}
+
+/* ビジュアル背後に文字・オーバーレイを乗せるレイアウト */
+.visual-overlay-wrap {
+  position: relative;
+}
+
+.visual-overlay-wrap .media-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 文字を読みやすくするための暗幕グラデーション（参考画像のような雰囲気） */
+.visual-overlay-wrap .media-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at center,
+      rgba(15, 18, 24, 0.25) 0%,
+      rgba(15, 18, 24, 0.72) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(15, 18, 24, 0.35) 0%,
+      rgba(15, 18, 24, 0.68) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.visual-overlay-wrap .media-placeholder img,
+.visual-overlay-wrap .media-placeholder video {
+  position: relative;
+  z-index: 0;
+}
+
+/* 画像・動画の上に重ねる文字 */
+.visual-overlay-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.visual-overlay-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: rgba(247, 242, 231, 0.85);
+  margin-bottom: 6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.visual-overlay-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #f7f2e7;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+
+@media screen and (min-width: 768px) {
+  .visual-overlay-title {
+    font-size: 2.8rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .visual-overlay-title {
+    font-size: 3.6rem;
+  }
 }
 
 /* =========================================
