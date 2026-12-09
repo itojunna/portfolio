@@ -66,12 +66,32 @@ video {
 /* アスペクト比枠やカード内のメディアは枠いっぱいにフィットさせる */
 .media-placeholder img,
 .media-placeholder video,
-.film-item > img,
-.film-item > video,
-.card > img,
-.card > video {
+.film-item img,
+.film-item video,
+.card img,
+.card video,
+.visual-showcase img,
+.visual-showcase video {
+  width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%;
+}
+
+/* 画像や動画が入っているプレースホルダーは余白・点線・背景を消す */
+.media-placeholder:has(img),
+.media-placeholder:has(video),
+.media-placeholder.is-media {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.media-placeholder:has(img):hover,
+.media-placeholder:has(video):hover,
+.media-placeholder.is-media:hover {
+  border: none;
+  background-color: transparent;
 }
 
 .container {
@@ -178,7 +198,7 @@ video {
 }
 
 /* =========================================
-   4. Gray Placeholders (画像・動画差し替え用)
+   4. Gray Placeholders & Aspect Ratios (画像・動画差し替え用)
    ========================================= */
 .media-placeholder {
   width: 100%;
@@ -223,6 +243,10 @@ video {
 
 .ratio-poster {
   aspect-ratio: 1 / 1.414;
+}
+
+.ratio-square {
+  aspect-ratio: 1 / 1;
 }
 
 /* =========================================
@@ -745,10 +769,6 @@ video {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-}
-
-.ratio-square {
-  aspect-ratio: 1 / 1;
 }
 
 .detail-block {
