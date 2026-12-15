@@ -16,6 +16,20 @@
       margin-bottom: 32px;
     }
 
+    .code-gif-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .code-gif-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .code-gif-caption {
       display: flex;
       justify-content: space-between;
@@ -178,17 +192,12 @@
           <span>CODE — 01</span>
           <span>THREE.JS / PARTICLE / STATS.JS</span>
         </div>
-        <h1 class="detail-title">PARTICLE EXERCISE</h1>
-        <p class="detail-overview">
-          格子状に並べた板状パーティクルが、一定時間経過後にランダムな速度と回転で四散するThree.jsの演習コードです。コードの編集や「RUN ▶」での再実行ができます。
-        </p>
+        <h1 class="detail-title">『Particle』</h1>
 
-        <!-- 1. 完成形サムネイル GIF -->
+        <!-- 1. 完成形GIFアニメーション -->
         <div class="code-gif-wrap">
-          <div class="media-placeholder ratio-browser">
-            <!-- 実際のGIF画像を入れるときは下のspanを消してimgタグを使う -->
-            <!-- <img src="../img/code-01.gif" alt="CODE 01 完成形プレビューGIF"> -->
-            <span class="placeholder-label">COMPLETED DEMO GIF [../img/code-01.gif]</span>
+          <div class="code-gif-media">
+            <img src="../img/code02/メイン素材.gif" alt="PARTICLE EXERCISE 完成形プレビューGIF" class="code-gif-img">
           </div>
           <div class="code-gif-caption">
             <span>CAPTURED OUTPUT // LOOP GIF</span>
@@ -381,13 +390,13 @@ tick();</textarea>
         <!-- 3. 解説・仕様 -->
         <div class="detail-grid">
           <div>
-            <h2 class="detail-heading">[CONCEPT &amp; IMPLEMENTATION]</h2>
+            <h2 class="detail-heading">狙い・コンセプト</h2>
             <p class="detail-paragraph">
-              20×20の格子状に配置した薄い立方体（BoxGeometry）にランダムな速度と回転値を割り当て、一定フレーム（timer_max）経過後に一斉に散らばる挙動を実装しています。`CELL_NUM` や `timer_max` を書き換えて「RUN ▶」を押すと挙動の変化を確認できます。
+              20×20の格子状に配置した薄い立方体（BoxGeometry）にランダムな速度と回転値を割り当て、一定フレーム（timer_max）経過後に一斉に散らばる挙動を実装。`CELL_NUM` や `timer_max` を書き換えて「RUN ▶」を押すと挙動の変化を確認できる。<br>コードの編集や「RUN ▶」での再実行ができる。
             </p>
           </div>
           <div>
-            <h2 class="detail-heading">[TECH STACK]</h2>
+            <h2 class="detail-heading">制作概要</h2>
             <ul class="spec-list">
               <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
               <li><span>LIBRARY</span><span>THREE.JS / STATS.JS</span></li>

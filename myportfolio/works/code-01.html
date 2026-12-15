@@ -16,6 +16,20 @@
       margin-bottom: 32px;
     }
 
+    .code-gif-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #111111;
+    }
+
+    .code-gif-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .code-gif-caption {
       display: flex;
       justify-content: space-between;
@@ -179,16 +193,11 @@
           <span>THREE.JS / MEDIAPIPE HANDS / JS</span>
         </div>
         <h1 class="detail-title">GESTURE 3D OBJECT</h1>
-        <p class="detail-overview">
-          Webカメラで認識した手の形に応じて、3Dオブジェクト（球体・三角錐・立方体）がなめらかに変化するインタラクティブ作品です。コードの編集や「RUN ▶」での再実行も可能です。
-        </p>
 
-        <!-- 1. 完成形サムネイル GIF -->
+        <!-- 1. 完成形GIFアニメーション -->
         <div class="code-gif-wrap">
-          <div class="media-placeholder ratio-browser">
-            <!-- 実際のGIF画像を入れるときは下のspanを消してimgタグを使う -->
-            <!-- <img src="../img/code-01.gif" alt="CODE 01 完成形プレビューGIF"> -->
-            <span class="placeholder-label">COMPLETED DEMO GIF [../img/code-01.gif]</span>
+          <div class="code-gif-media">
+            <img src="../img/code01/メイン素材.gif" alt="CODE 01 GESTURE 3D OBJECT 完成形プレビューGIF" class="code-gif-img">
           </div>
           <div class="code-gif-caption">
             <span>CAPTURED OUTPUT // LOOP GIF</span>
@@ -389,6 +398,11 @@ if (typeof Hands !== "undefined") {
     if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
       const lm = results.multiHandLandmarks[0];
 
+      // 手の中心付近（中指付け根 lm[9]）に合わせて3Dオブジェクトの位置を更新
+      // canvasは scaleX(-1) で反転しているため、xは反転向きにマッピング
+      targetPos.x = (0.5 - lm[9].x) * 420;
+      targetPos.y = (0.5 - lm[9].y) * 300;
+
       const isExtended = (tipIdx, pipIdx) => {
         const tip = lm[tipIdx];
         const base = lm[pipIdx];
@@ -418,6 +432,8 @@ if (typeof Hands !== "undefined") {
       }
     } else {
       currentShape = "none";
+      targetPos.x = 0;
+      targetPos.y = 0;
       statusEl.innerText = "手を映してください";
     }
   });
@@ -469,7 +485,7 @@ function tick() {
 tick();</textarea>
             </div>
 
-            <!-- 実行結果プレビュー側 -->
+        <!-- 実行結果プレビュー側 -->
             <div class="preview-pane">
               <div class="pane-label">
                 <span>LIVE OUTPUT</span>
@@ -488,13 +504,13 @@ tick();</textarea>
         <!-- 3. 解説・仕様 -->
         <div class="detail-grid">
           <div>
-            <h2 class="detail-heading">[CONCEPT &amp; IMPLEMENTATION]</h2>
+            <h2 class="detail-heading">狙い・コンセプト</h2>
             <p class="detail-paragraph">
-              MediaPipe Handsで検出した指の開き具合からジェスチャーを判定し、Three.jsのメッシュのスケールをイージングで切り替えるインタラクティブ表現を実装しました。カメラ映像と3Dキャンバスを重ねて表示しています。
+              MediaPipe Handsで検出した指の開き具合からジェスチャーを判定し、Three.jsのメッシュのスケールをイージングで切り替えるインタラクティブ表現を実装。<br>コードの編集や「RUN ▶」での再実行も可能。
             </p>
           </div>
           <div>
-            <h2 class="detail-heading">[TECH STACK]</h2>
+            <h2 class="detail-heading">制作概要</h2>
             <ul class="spec-list">
               <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
               <li><span>LIBRARY</span><span>THREE.JS / MEDIAPIPE HANDS</span></li>

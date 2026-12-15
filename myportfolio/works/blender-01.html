@@ -5,6 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BLENDER 3D — SPATIAL ENVIRONMENT | PORTFOLIO</title>
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* =========================================
+       Node, Planet & Reference Layout Adjustments
+       ========================================= */
+    .process-visual-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .planet-circle-thumb {
+      width: 144px;
+      height: 144px;
+      flex: 0 0 144px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: transparent;
+      padding: 0;
+    }
+
+    .planet-circle-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.12);
+      display: block;
+    }
+
+    .process-node-thumb {
+      flex: 1 1 320px;
+      max-width: 480px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .process-node-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* 参考資料の2項目を横並び */
+    .ref-text-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 16px 28px;
+    }
+
+    .ref-text-box > br {
+      display: none;
+    }
+
+    .ref-small-text {
+      margin: 0;
+    }
+
+    .ref-link {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      color: inherit;
+      opacity: 0.8;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .ref-link:hover {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -25,7 +99,7 @@
       <div class="container">
         <a href="../index.html#motion-3d" class="back-link">&larr; BACK TO MOTION &amp; 3D</a>
         <span class="section-index">[02 // BLENDER — 3D SPACE]</span>
-        <h1 class="detail-title">SPATIAL ENVIRONMENT &amp; LIGHTING</h1>
+        <h1 class="detail-title">『Planet』</h1>
 
         <!-- メインビジュアル -->
         <div class="media-placeholder ratio-video is-media">
@@ -36,26 +110,33 @@
 
     <section class="detail-body">
       <div class="container">
-        <!-- 上段：左に目的・プロセス＋小さめ画像＆天体素材 / 右にPROJECT SPECS＆QRコード -->
+        <!-- 上段：左に目的・プロセス＋天体円形＆ノード画像 / 右にPROJECT SPECS＆QRコード -->
         <div class="detail-grid">
           <!-- 左カラム -->
           <div class="detail-main-col">
             <!-- 目的 -->
             <div class="detail-block">
-              <h3 class="detail-heading">目的</h3>
+              <h3 class="detail-heading">コンセプト / 工夫点</h3>
               <p class="detail-paragraph">
-                ケプラーの法則に基づく楕円軌道や、天文単位（AU）を基準とした天体間の距離・縮尺を取り入れ、実際の太陽系に近い動きを3D空間上で表現する。制作過程では生成AI（Claude）を活用し、惑星の軌道計算やBlenderでの実装を補助してもらう。
+                ケプラーの法則に基づく楕円軌道や、天文単位（AU）を基準とした天体間の距離・縮尺を取り入れ、実際の太陽系に近い動きを3D空間上で表現する。<br>
+                3D空間上で正確に再現するため、惑星のスケールや縮尺時の距離感を整理。AIによる情報整理に加え、個人ではハードルが高かった計算や技術的な処理にも取り組んだ。
               </p>
             </div>
 
-            <!-- 制作プロセス + 小さめに配置する天体素材＆ノード画像 -->
+            <!-- 制作プロセス + 天体画像（左・円形）＆ノード画像（右・横長） -->
             <div class="detail-block">
               <h3 class="detail-heading">ノード調整による質感表現</h3>
               <p class="detail-paragraph">
-                外部のフリーテクスチャを使用。ノードを調整し、天体ごとの質感や光の当たり方を表現。
+                外部のフリーテクスチャを使用。天体ごとの質感や光の当たり方を表現。
               </p>
 
-              <div class="process-mini-row">
+              <div class="process-visual-pair">
+                <!-- 左：木星など天体の丸い画像 -->
+                <div class="planet-circle-thumb">
+                  <img src="../img/blender/木星.png" alt="天体テクスチャプレビュー">
+                </div>
+
+                <!-- 右：ノード調整画面 -->
                 <div class="media-placeholder ratio-video is-media is-contain process-node-thumb">
                   <img src="../img/blender/ノード調整画面.jpg" alt="ノード調整画面">
                 </div>
@@ -66,7 +147,7 @@
           <!-- 右カラム：PROJECT SPECS と QRコード -->
           <div>
             <div class="detail-block">
-              <h2 class="detail-heading">PROJECT SPECS</h2>
+              <h2 class="detail-heading">制作概要</h2>
               <ul class="spec-list">
                 <li><span>制作期間</span><span>2026.06.12-07.29</span></li>
                 <li><span>使用ツール</span><span>Blender / Claude</span></li>
@@ -76,13 +157,13 @@
             </div>
 
             <div class="detail-block">
-              <h2 class="detail-heading">WATCH VIDEO (QR / LINK)</h2>
+              <h2 class="detail-heading">本編(QR / LINK)</h2>
               <div class="qr-box">
                 <div class="media-placeholder ratio-square">
                   <span class="placeholder-label">QR CODE<br>[YT / VIMEO / DRIVE]</span>
                 </div>
                 <div class="qr-info">
-                  <p class="qr-note">スマホで読み取るか、リンクから完成動画へ移動できます。</p>
+                  <p class="qr-note">QRコードまたはリンクから動画へ移動できます。</p>
                   <a href="#" class="video-link-btn">WATCH ON YOUTUBE / VIMEO / DRIVE &rarr;</a>
                 </div>
               </div>
@@ -90,15 +171,17 @@
           </div>
         </div>
 
-        <!-- 下段：小さめテキストの参考資料欄 -->
+        <!-- 下段：小さめテキストの参考資料欄（2項目を横並び） -->
         <div class="detail-block ref-text-section">
-          <h2 class="detail-heading">REFERENCE / 参考資料</h2>
+          <h2 class="detail-heading">参考資料</h2>
           <div class="ref-text-box">
             <p class="ref-small-text">
-              ・軌道計算：ケプラーの法則（楕円軌道・公転周期）および天文単位（AU）を基準とした天体配置の算出メモ（Claudeによる計算補助・検証）。
+              YouTube参考動画<br>
+              <a href="https://youtu.be/9hU0435X6f0?si=f4/P-1 bcJ01gny" target="_blank" rel="noopener noreferrer" class="ref-link">https://youtu.be/9hU0435X6f0?si=f4/P-1 bcJ01gny</a>
             </p>
             <p class="ref-small-text">
-              ・テクスチャ・マテリアル：惑星表面用フリーテクスチャ（木星・各惑星マップ）を参照し、プリンシプルBSDF／カラーランプ／バンプ等のノード構成で質感・明暗を調整[cite: 4]。
+              フリーテクスチャ素材<br>
+              <a href="https://www.solarsystemscope.com/text..." target="_blank" rel="noopener noreferrer" class="ref-link">https://www.solarsystemscope.com/text...</a>
             </p>
           </div>
         </div>
