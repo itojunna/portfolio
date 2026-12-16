@@ -1,8 +1,8 @@
-/* =========================================
+/*=========================================
    1. Variables & Reset (Mobile First)
-   ========================================= */
+  =========================================*/
 :root {
-  /* ベージュ基調 × 見出し紺色 × 本文黒＆グレー */
+  /*ベージュ基調×見出し紺色×本文黒＆グレー*/
   --bg-main: #efe8da;
   --bg-alt: #e6decb;
   --bg-card: #f7f2e7;
@@ -63,7 +63,7 @@ video {
   height: auto;
 }
 
-/* アスペクト比枠やカード内のメディアは枠いっぱいにフィットさせる */
+/*アスペクト比枠やカード内のメディアは枠にフィットさせる*/
 .media-placeholder img,
 .media-placeholder video,
 .film-item img,
@@ -78,7 +78,7 @@ video {
   object-position: center 20%;
 }
 
-/* 画像や動画が入っているプレースホルダーは余白・点線・背景を消す */
+/*画像や動画が入っているプレースホルダーは余白・点線・背景を消す*/
 .media-placeholder:has(img),
 .media-placeholder:has(video),
 .media-placeholder.is-media {
@@ -101,9 +101,9 @@ video {
   padding: 0 16px;
 }
 
-/* =========================================
+/*=========================================
    2. Header (Mobile Base)
-   ========================================= */
+  =========================================*/
 .site-header {
   position: sticky;
   top: 0;
@@ -149,9 +149,9 @@ video {
   color: var(--heading-navy);
 }
 
-/* =========================================
+/*=========================================
    3. Hero Section (Mobile Base)
-   ========================================= */
+  =========================================*/
 .hero {
   position: relative;
   overflow: hidden;
@@ -159,7 +159,7 @@ video {
   border-bottom: 1px solid var(--border-line);
 }
 
-/* ヘッダー裏〜ヒーロー文字背後のテクスチャ（枠なし・フェードアウト） */
+/*ヘッダー裏 文字背後のテクスチャ（枠なし・フェードアウト）*/
 .hero::before {
   content: "";
   position: absolute;
@@ -170,22 +170,18 @@ video {
   z-index: 0;
   pointer-events: none;
 
-  /* 独自画像を使う場合は下の2行を有効化し、下の background-image / background-size を調整 */
-  /* background-image: url("../images/your-texture.jpg"); */
-  /* background-size: cover; background-position: center; */
-
-  /* おすすめテクスチャ：極細方眼グリッド＋フィルム粒子 */
+  /*テクスチャ：極細方眼グリッド＋フィルム粒子*/
   background-image:
     linear-gradient(to right, rgba(21, 34, 56, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(21, 34, 56, 0.06) 1px, transparent 1px),
     url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
   background-size: 32px 32px, 32px 32px, 160px 160px;
 
-  /* 文字の可読性を保つ不透明度（画像差し替え時は 0.12〜0.20 推奨） */
+  /*文字の可読性を保つ不透明度（画像差し替え時は 0.12〜0.20）*/
   opacity: 0.85;
   mix-blend-mode: multiply;
 
-  /* 四角い枠線が出ないよう下方向へ自然にフェードアウト */
+  /*下方向へ自然にフェードアウト*/
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
@@ -245,9 +241,9 @@ video {
   font-weight: 700;
 }
 
-/* =========================================
+/*=========================================
    4. Gray Placeholders & Aspect Ratios (画像・動画差し替え用)
-   ========================================= */
+  =========================================*/
 .media-placeholder {
   width: 100%;
   background-color: var(--placeholder-bg);
@@ -297,7 +293,7 @@ video {
   aspect-ratio: 1 / 1;
 }
 
-/* ビジュアル背後に文字・オーバーレイを乗せるレイアウト */
+/*ビジュアル背後に文字・オーバーレイ*/
 .visual-overlay-wrap {
   position: relative;
 }
@@ -307,7 +303,7 @@ video {
   overflow: hidden;
 }
 
-/* 文字を読みやすくするための暗幕グラデーション（参考画像のような雰囲気） */
+/*文字 暗幕グラデーション*/
 .visual-overlay-wrap .media-placeholder::after {
   content: "";
   position: absolute;
@@ -332,7 +328,7 @@ video {
   z-index: 0;
 }
 
-/* 画像・動画の上に重ねる文字 */
+/*画像・動画の上に重ねる文字*/
 .visual-overlay-content {
   position: absolute;
   inset: 0;
@@ -376,9 +372,9 @@ video {
   }
 }
 
-/* =========================================
+/*=========================================
    5. Common Section Layout (Mobile Base)
-   ========================================= */
+  =========================================*/
 .section {
   padding: 64px 0;
   border-bottom: 1px solid var(--border-line);
@@ -421,9 +417,9 @@ video {
   color: var(--text-muted);
 }
 
-/* =========================================
+/*=========================================
    6. Works Layouts (Mobile Base: 1 Column)
-   ========================================= */
+  =========================================*/
 .film-list {
   display: flex;
   flex-direction: column;
@@ -500,7 +496,7 @@ video {
   line-height: 1.65;
 }
 
-/* Poster Section (Mobile Base) */
+/*Poster Section (Mobile Base)*/
 .poster-showcase {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -592,9 +588,9 @@ video {
   gap: 8px;
 }
 
-/* =========================================
+/*=========================================
    7. Tablet & Up (min-width: 768px)
-   ========================================= */
+  =========================================*/
 @media screen and (min-width: 768px) {
   .container {
     padding: 0 24px;
@@ -689,9 +685,9 @@ video {
   }
 }
 
-/* =========================================
+/*=========================================
    8. Desktop (min-width: 1024px)
-   ========================================= */
+  =========================================*/
 @media screen and (min-width: 1024px) {
   .hero {
     padding: 72px 0 96px;
@@ -740,9 +736,9 @@ video {
   }
 }
 
-/* =========================================
+/*=========================================
    9. Card Hover Link & Work Detail Page
-   ========================================= */
+  =========================================*/
 .card-link {
   display: block;
   height: 100%;
@@ -774,7 +770,7 @@ video {
   letter-spacing: 0.08em;
 }
 
-/* Detail Page Layout (Mobile Base) */
+/*Detail Page Layout (Mobile Base)*/
 .detail-hero {
   padding: 40px 0 48px;
   border-bottom: 1px solid var(--border-line);
@@ -875,9 +871,9 @@ video {
   }
 }
 
-/* =========================================
+/*=========================================
    10. Basic Structure (①〜⑩) Additions
-   ========================================= */
+  =========================================*/
 .detail-overview {
   font-size: 1rem;
   color: var(--text-main);
@@ -1011,9 +1007,9 @@ video {
   }
 }
 
-/* =========================================
+/*=========================================
    11. Script PDF Preview Card
-   ========================================= */
+  =========================================*/
 .script-section {
   margin-top: 48px;
   margin-bottom: 48px;
@@ -1111,9 +1107,9 @@ video {
   }
 }
 
-/* =========================================
-   13. Mobile Balance for Script / Plot Cards
-   ========================================= */
+/*=========================================
+   12. Mobile Balance for Script / Plot Cards
+  =========================================*/
 @media screen and (max-width: 639px) {
   .script-preview {
     grid-template-columns: minmax(0, 1fr);
