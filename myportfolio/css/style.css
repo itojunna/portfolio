@@ -1133,3 +1133,116 @@ video {
     gap: 10px 14px;
   }
 }
+
+/*=========================================
+   13. Script / Storyboard / Call Sheet & Skill Set
+  =========================================*/
+.script-preview {
+  padding: 20px;
+  gap: 24px;
+  align-items: start;
+}
+
+.script-thumb-link {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.script-thumb-frame {
+  border: 1px solid var(--border-line);
+  background-color: #ffffff;
+  padding: 8px;
+  max-width: none;
+  max-height: 680px;
+  overflow-y: auto;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.script-thumb-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (min-width: 768px) {
+  .script-preview {
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .script-thumb-link {
+    max-width: none;
+  }
+
+  .script-thumb-frame {
+    max-height: 760px;
+  }
+}
+
+/* Skill Set Grid */
+.skill-block {
+  margin-top: 28px;
+}
+
+.skill-heading {
+  margin-bottom: 14px;
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media screen and (min-width: 640px) {
+  .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.skill-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+  padding: 16px 18px;
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.skill-name {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--heading-navy);
+}
+
+.skill-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.skill-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.skill-bar {
+  display: block;
+  height: 6px;
+  background-color: rgba(21, 34, 56, 0.14);
+  border-radius: 2px;
+}
+
+.skill-bar.is-active {
+  background-color: var(--accent);
+}
