@@ -6,9 +6,9 @@
   <title>CODE — REACT TIC-TAC-TOE</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    /* =========================================
+    /*=========================================
        Code Detail Page: Preview & Live Runner
-       ========================================= */
+      =========================================*/
     .code-gif-wrap {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
@@ -170,7 +170,7 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!--Header-->
   <header class="site-header">
     <div class="header-inner">
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
@@ -184,7 +184,7 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!--Hero-->
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
@@ -194,20 +194,25 @@
         </div>
         <h1 class="detail-title">TIC-TAC-TOE (REACT)</h1>
 
-        <!-- 1. 完成形GIFアニメーション -->
+        <!--完成形GIFアニメーション-->
         <div class="code-gif-wrap">
           <div class="code-gif-media">
-            <img src="../img/code03/メイン素材.gif" alt="TIC-TAC-TOE 完成形プレビューGIF" class="code-gif-img">
+            <iframe
+              class="code-gif-img"
+              src="https://www.youtube.com/embed/ここに動画ID?autoplay=1&mute=1&loop=1&playlist=ここに動画ID&rel=0"
+              title="CODE 01 GESTURE 3D OBJECT 完成形プレビュー"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
           <div class="code-gif-caption">
-            <span>CAPTURED OUTPUT // LOOP GIF</span>
-            <span>REACT UI / INTERACTIVE GAME</span>
+            <span>CAPTURED OUTPUT // YOUTUBE PREVIEW</span>
+            <span>WEBCAM + 3D INTERACTION</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. ソースコード ＆ ライブ実行エリア -->
+    <!--ソースコード＆ライブ実行エリア-->
     <section class="detail-body">
       <div class="container">
         <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
@@ -226,24 +231,24 @@
           </div>
 
           <div class="playground-grid">
-            <!-- コード表示・編集側 -->
+            <!--コード表示・編集側-->
             <div class="code-pane">
               <div class="pane-label">
                 <span id="currentFileLabel">App.jsx</span>
                 <span>EDITABLE</span>
               </div>
 
-              <!-- HTML / Root Mount -->
+              <!--HTML/Root Mount-->
               <textarea id="code-html" class="code-editor" spellcheck="false"></textarea>
 
-              <!-- CSS -->
+              <!--CSS-->
               <textarea id="code-css" class="code-editor hidden" spellcheck="false"></textarea>
 
-              <!-- JS (React / JSX) -->
+              <!--JS(React/JSX)-->
               <textarea id="code-js" class="code-editor hidden" spellcheck="false"></textarea>
             </div>
 
-            <!-- 実行結果プレビュー側 -->
+            <!--実行結果プレビュー側-->
             <div class="preview-pane">
               <div class="pane-label">
                 <span>LIVE OUTPUT</span>
@@ -258,7 +263,7 @@
           </div>
         </div>
 
-        <!-- 3. 解説・仕様 -->
+        <!--解説・仕様-->
         <div class="detail-grid">
           <div>
             <h2 class="detail-heading">狙い・コンセプト</h2>
@@ -277,7 +282,7 @@
           </div>
         </div>
 
-        <!-- 前後の作品ナビ -->
+        <!--前後の作品ナビ-->
         <nav class="detail-nav" aria-label="Project Navigation">
           <a href="../index.html#code">&larr; ALL CODE WORKS</a>
           <a href="code-02.html">NEXT: CODE 02 &rarr;</a>
@@ -311,7 +316,7 @@
     const copyBtn = document.getElementById('copyBtn');
     let activeLang = 'html';
 
-    // 初期コード（HTML / CSS / React JSX）
+    //初期コード（HTML / CSS / React JSX）
     editors.html.value = '<div id="root"></div>';
 
     editors.css.value = [
@@ -451,7 +456,7 @@
       });
     });
 
-    // React + Babel Standalone を使って JSX を実行
+    //React+Babel Standaloneを使ってJSXを実行
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
@@ -478,7 +483,7 @@
       livePreview.srcdoc = srcDoc;
     }
 
-    // コピーボタン
+    //コピーボタン
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(editors[activeLang].value);
@@ -494,7 +499,7 @@
 
     runBtn.addEventListener('click', runCode);
 
-    // 初期表示時に1回実行
+    //初期表示時に1回実行
     runCode();
   </script>
 </body>

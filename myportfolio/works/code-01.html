@@ -6,9 +6,9 @@
   <title>CODE 01 — GESTURE 3D OBJECT</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    /* =========================================
+    /*=========================================
        Code Detail Page: Preview & Live Runner
-       ========================================= */
+      =========================================*/
     .code-gif-wrap {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
@@ -170,7 +170,7 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!--Header-->
   <header class="site-header">
     <div class="header-inner">
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
@@ -184,7 +184,7 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!--Hero-->
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
@@ -194,20 +194,26 @@
         </div>
         <h1 class="detail-title">GESTURE 3D OBJECT</h1>
 
-        <!-- 1. 完成形GIFアニメーション -->
+        <!--完成形アニメーション-->
         <div class="code-gif-wrap">
           <div class="code-gif-media">
-            <img src="../img/code01/メイン素材.gif" alt="CODE 01 GESTURE 3D OBJECT 完成形プレビューGIF" class="code-gif-img">
+            <iframe
+              class="code-gif-img"
+              src="https://www.youtube.com/embed/ここに動画ID?autoplay=1&mute=1&loop=1&playlist=ここに動画ID&rel=0"
+              title="CODE 01 GESTURE 3D OBJECT 完成形プレビュー"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
           </div>
           <div class="code-gif-caption">
-            <span>CAPTURED OUTPUT // LOOP GIF</span>
+            <span>CAPTURED OUTPUT // YOUTUBE PREVIEW</span>
             <span>WEBCAM + 3D INTERACTION</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 2. ソースコード ＆ ライブ実行エリア -->
+
+    <!--ソースコード＆ライブ実行エリア-->
     <section class="detail-body">
       <div class="container">
         <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
@@ -226,29 +232,29 @@
           </div>
 
           <div class="playground-grid">
-            <!-- コード表示・編集側 -->
+            <!--コード表示・編集側-->
             <div class="code-pane">
               <div class="pane-label">
                 <span id="currentFileLabel">index.html</span>
                 <span>EDITABLE</span>
               </div>
 
-              <!-- HTML -->
+            <!--HTML-->
               <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
-  <div id="container">
-    <video id="video" autoplay playsinline muted></video>
-    <canvas id="three-canvas"></canvas>
-  </div>
+                <div id="container">
+                  <video id="video" autoplay playsinline muted></video>
+                  <canvas id="three-canvas"></canvas>
+                </div>
+                
+                <div class="info">
+                  手の形を変えると3Dオブジェクトが変化します。<br>✊🏻 <b>手を握る（グー）</b>：球体 ✌🏻 <b>人差し指を立てる</b>：三角錐 ✋🏻 <b>手を開く（パー）</b>：立方体<br>
+                  <div id="status" class="badge">認識中</div>
+                </div>
+              </div>
+            </textarea>
 
-  <div class="info">
-    手の形を変えると3Dオブジェクトが変化します。<br>
-    ✊🏻 <b>手を握る（グー）</b>：球体 ✌🏻 <b>人差し指を立てる</b>：三角錐 ✋🏻 <b>手を開く（パー）</b>：立方体<br>
-    <div id="status" class="badge">認識中</div>
-  </div>
-</div></textarea>
-
-              <!-- CSS -->
-              <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
+            <!--CSS-->
+            <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
   margin: 0;
   background: #111;
   color: #fff;
@@ -485,7 +491,7 @@ function tick() {
 tick();</textarea>
             </div>
 
-        <!-- 実行結果プレビュー側 -->
+        <!--実行結果プレビュー側-->
             <div class="preview-pane">
               <div class="pane-label">
                 <span>LIVE OUTPUT</span>
@@ -501,7 +507,7 @@ tick();</textarea>
           </div>
         </div>
 
-        <!-- 3. 解説・仕様 -->
+        <!--解説・仕様-->
         <div class="detail-grid">
           <div>
             <h2 class="detail-heading">狙い・コンセプト</h2>
@@ -519,7 +525,7 @@ tick();</textarea>
           </div>
         </div>
 
-        <!-- 前後の作品ナビ -->
+        <!--前後の作品ナビ-->
         <nav class="detail-nav" aria-label="Project Navigation">
           <a href="../index.html#code">&larr; ALL CODE WORKS</a>
           <a href="code-02.html">NEXT: CODE 02 &rarr;</a>
@@ -553,7 +559,7 @@ tick();</textarea>
     const copyBtn = document.getElementById('copyBtn');
     let activeLang = 'html';
 
-    // タブ切り替え
+    //タブ切り替え
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
@@ -567,7 +573,7 @@ tick();</textarea>
       });
     });
 
-    // 外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
+    //外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
@@ -623,7 +629,7 @@ tick();</textarea>
       livePreview.srcdoc = srcDoc;
     }
 
-    // コピーボタン
+    //コピーボタン
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(editors[activeLang].value);
@@ -639,7 +645,7 @@ tick();</textarea>
 
     runBtn.addEventListener('click', runCode);
 
-    // 初期表示時に1回実行
+    //初期表示時に1回実行
     runCode();
   </script>
 </body>
