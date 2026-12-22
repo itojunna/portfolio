@@ -12,30 +12,32 @@
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
       <nav class="site-nav" aria-label="Primary Navigation">
         <a href="../index.html#film">01 FILM</a>
-        <a href="../index.html#motion-3d">02 MOTION &amp; 3D</a>
+        <a href="../index.html#motion">02 MOTION</a>
         <a href="../index.html#code">03 CODE</a>
+        <a href="../index.html#3d">04 3D</a>
+        <a href="../index.html#poster">05 POSTER</a>
         <a href="../index.html#about">ABOUT</a>
+        <a href="../index.html#skills">SKILLS</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!--タイトル&メインビジュアル-->
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#film" class="back-link">&larr; BACK TO ARCHIVE</a>
         <span class="section-index">[01 // FILM — 03]</span>
         <h1 class="detail-title">『最後のゾンビ』- メイキング</h1>
 
-        <!--メインビジュアル-->
         <div class="visual-showcase">
           <div class="main-visual">
             <div class="media-placeholder ratio-video">
-              <a href="https://youtu.be/V3kZloCNAFw" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
-                <img src="../img/03film/visual.png" alt="MAIN VISUAL（クリックしてYouTubeで本編を視聴）" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              <a href="https://youtu.be/V3kZloCNAFw" target="_blank" rel="noopener noreferrer">
+                <img src="../img/03film/visual.png" alt="MAIN VISUAL（クリックしてYouTubeで本編を視聴）">
               </a>
             </div>
           </div>
+
           <div class="sub-visuals">
             <div class="media-placeholder ratio-video">
               <img src="../img/03film/cut2.jpg" alt="サブビジュアル01">
@@ -49,6 +51,12 @@
             <div class="media-placeholder ratio-video">
               <img src="../img/03film/cut5.jpg" alt="サブビジュアル04">
             </div>
+            <div class="media-placeholder ratio-video sub-visual-pc-only">
+              <img src="../img/03film/cut6.jpg" alt="サブビジュアル05">
+            </div>
+            <div class="media-placeholder ratio-video sub-visual-pc-only">
+              <img src="../img/03film/cut7.jpg" alt="サブビジュアル06">
+            </div>
           </div>
         </div>
       </div>
@@ -56,73 +64,81 @@
 
     <section class="detail-body">
       <div class="container">
-
-        <!--絵コンテ＆香盤表-->
-        <div class="grid-2" style="margin-bottom: 48px; align-items: stretch;">
-          <!--絵コンテ-->
-          <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-            <div>
-              <h2 class="detail-heading" style="margin-bottom: 12px; min-height: 2.8em; display: flex; align-items: flex-end;">
-                担当範囲：内容・セリフ・音 &nbsp; 作画：別担当者
-              </h2>
-              <a href="../img/03film/Storyboard.pdf" target="_blank" rel="noopener noreferrer" style="display: block; border: 1px solid var(--border-line); background: #fff; padding: 6px; margin-bottom: 14px;">
-                <img src="../img/03film/Storyboard01.png" alt="絵コンテ 1ページ目プレビュー" style="width: 100%; height: auto; display: block;">
-              </a>
-            </div>
-            <div>
-              <p class="qr-note" style="text-align: center; margin-bottom: 12px;">別タブで開いてご覧いただけます。</p>
-              <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px;">
+        <!-- 絵コンテ＆香盤表 -->
+        <div class="grid-2 detail-section-gap">
+          <div class="card script-card">
+            <h2 class="detail-heading">担当範囲：内容・セリフ・音 / 作画：別担当者</h2>
+            <a href="../img/03film/Storyboard.pdf" target="_blank" rel="noopener noreferrer" class="script-preview">
+              <img src="../img/03film/Storyboard01.png" alt="絵コンテ 1ページ目プレビュー">
+            </a>
+            <div class="script-actions">
+              <p class="qr-note">別タブで開いてご覧いただけます。</p>
+              <div class="script-action-row">
                 <a href="../img/03film/Storyboard.pdf" target="_blank" rel="noopener noreferrer" class="script-btn">
-                  絵コンテPDFを開く &rarr;
+                  <span>絵コンテPDFを開く</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="../img/03film/Storyboard.pdf" download="絵コンテ_最後のゾンビ.pdf" class="script-sub-link">
-                  PDFをダウンロード
+                <a
+                  href="../img/03film/Storyboard.pdf"
+                  download="絵コンテ_最後のゾンビ.pdf"
+                  class="script-icon-btn"
+                  aria-label="絵コンテPDFをダウンロード"
+                  title="絵コンテPDFをダウンロード"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
                 </a>
               </div>
             </div>
           </div>
 
-          <!--香盤表 -->
-          <div class="card" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-            <div>
-              <h2 class="detail-heading" style="margin-bottom: 12px; min-height: 2.8em; display: flex; align-items: flex-end;">
-                ※制作チームが作成（一部担当：スケジュール管理・進行補佐）
-              </h2>
-              <a href="../img/03film/board table.pdf" target="_blank" rel="noopener noreferrer" style="display: block; border: 1px solid var(--border-line); background: #fff; padding: 6px; margin-bottom: 14px;">
-                <img src="../img/03film/board table01.png" alt="香盤表 1ページ目プレビュー" style="width: 100%; height: auto; display: block;">
-              </a>
-            </div>
-            <div>
-              <p class="qr-note" style="text-align: center; margin-bottom: 12px;">別タブで開いてご覧いただけます。</p>
-              <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px;">
+          <div class="card script-card">
+            <h2 class="detail-heading">※制作チームが作成（一部担当：スケジュール管理・進行補佐）</h2>
+            <a href="../img/03film/board table.pdf" target="_blank" rel="noopener noreferrer" class="script-preview">
+              <img src="../img/03film/board table01.png" alt="香盤表 1ページ目プレビュー">
+            </a>
+            <div class="script-actions">
+              <p class="qr-note">別タブで開いてご覧いただけます。</p>
+              <div class="script-action-row">
                 <a href="../img/03film/board table.pdf" target="_blank" rel="noopener noreferrer" class="script-btn">
-                  香盤表PDFを開く &rarr;
+                  <span>香盤表PDFを開く</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="../img/03film/board table.pdf" download="香盤表_最後のゾンビ.pdf" class="script-sub-link">
-                  PDFをダウンロード
+                <a
+                  href="../img/03film/board table.pdf"
+                  download="香盤表_最後のゾンビ.pdf"
+                  class="script-icon-btn"
+                  aria-label="香盤表PDFをダウンロード"
+                  title="香盤表PDFをダウンロード"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-
-        <!--本編カット-->
-        <div class="detail-grid">
-          <!--本編画像-->
+        <!-- 本編カット＆制作概要 -->
+        <div class="detail-grid detail-section-gap">
           <div class="detail-main-col">
             <div class="detail-block">
               <h2 class="detail-heading">本編カット</h2>
               <div class="media-placeholder ratio-video">
                 <img src="../img/03film/main cut.png" alt="MAIN FILM STILL">
               </div>
-              <p class="detail-paragraph" style="margin-top: 14px;">
+              <p class="detail-paragraph">
                 絵コンテの構成をもとに撮影・編集を行った本編の抜粋カット。
               </p>
             </div>
           </div>
 
-          <!--制作概要-->
           <aside class="detail-side-col">
             <div class="detail-block">
               <h2 class="detail-heading">制作概要</h2>
@@ -143,14 +159,14 @@
             </div>
 
             <div class="detail-block">
-              <h2 class="detail-heading">本編(QR / LINK)</h2>
+              <h2 class="detail-heading detail-heading--no-line">本編(QR / LINK)</h2>
               <div class="qr-box">
                 <div class="media-placeholder ratio-square">
                   <span class="placeholder-label">QR CODE<br>[YT / VIMEO / DRIVE]</span>
                 </div>
                 <div class="qr-info">
                   <p class="qr-note">QRコードまたはリンクから動画へ移動できます。</p>
-                  <a href="#" class="video-link-btn">WATCH ON YOUTUBE / VIMEO / DRIVE &rarr;</a>
+                  <a href="https://youtu.be/V3kZloCNAFw" target="_blank" rel="noopener noreferrer" class="video-link-btn">WATCH ON YOUTUBE &rarr;</a>
                 </div>
               </div>
             </div>
@@ -159,7 +175,7 @@
 
         <nav class="detail-nav">
           <a href="../index.html">&larr; ALL WORKS</a>
-          <a href="film-04.html">短編映像『ダウト』 &rarr;</a>
+          <a href="film-04.html">CM制作『RITZにのせるもの選手権』 &rarr;</a>
         </nav>
       </div>
     </section>
