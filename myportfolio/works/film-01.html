@@ -24,8 +24,7 @@
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#film" class="back-link">&larr; BACK TO ARCHIVE</a>
-        <span class="section-index">[01 // FILM — 01]</span>
-        <h1 class="detail-title">『ポケットに隠した、私たちの宝物』 - 短編映像</h1>
+        <h1 class="detail-title">短編映像『ポケットに隠した、私たちの宝物』</h1>
 
         <!--メインビジュアル-->
         <div class="visual-showcase">
@@ -87,8 +86,8 @@
           <aside class="detail-side-col">
             <!--担当/制作期間/使用ツール-->
             <div class="detail-block">
-              <h2 class="detail-heading">制作概要</h2>
-              <ul class="spec-list">
+              <h2 class="detail-heading" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">制作概要</h2>
+              <ul class="spec-list" style="margin-top: 0;">
                 <li>
                   <span>担当</span>
                   <span>ストーリー構成 / 脚本 / 編集</span>
@@ -105,9 +104,9 @@
             </div>
 
             <!--QRコード（YouTube / Vimeo / Google Drive）-->
-            <div class="detail-block">
-              <h2 class="detail-heading">本編(QR / LINK)</h2>
-              <div class="qr-box">
+            <div class="detail-block" style="margin-top: 20px;">
+              <h2 class="detail-heading" style="border-bottom: none; padding-bottom: 0; margin-bottom: 10px;">本編(QR / LINK)</h2>
+              <div class="qr-box" style="margin-top: 0;">
                 <div class="media-placeholder ratio-square">
                   <span class="placeholder-label">QR CODE<br>[YT / VIMEO / DRIVE]</span>
                 </div>
@@ -128,16 +127,34 @@
               <a href="../img/01film/Script.pdf" target="_blank" rel="noopener noreferrer" style="display: block; border: 1px solid var(--border-line); background: #fff; padding: 6px;">
                 <img src="../img/01film/Script01.png" alt="脚本 1ページ目プレビュー" style="width: 100%; height: auto; display: block;">
               </a>
-              <div style="text-align: center;">
-                <p class="detail-paragraph" style="margin-bottom: 14px;">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+                <p class="detail-paragraph" style="margin: 0; line-height: 1.6;">
                   別タブで開いてご覧いただけます。
                 </p>
-                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px;">
-                  <a href="../img/01film/Script.pdf" target="_blank" rel="noopener noreferrer" class="script-btn">
-                    脚本PDFを開く &rarr;
+                <div style="display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;">
+                  <a
+                    href="../img/01film/Script.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="script-btn"
+                    style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 18px; line-height: 1; box-sizing: border-box;"
+                  >
+                    <span>脚本PDFを開く</span>
+                    <span aria-hidden="true">&rarr;</span>
                   </a>
-                  <a href="../img/01film/Script.pdf" download="Script_ポケットに隠した私たちの宝物.pdf" class="script-sub-link">
-                    PDFをダウンロード
+                  <a
+                    href="../img/01film/Script.pdf"
+                    download="Script_ポケットに隠した私たちの宝物.pdf"
+                    class="script-sub-link"
+                    aria-label="脚本PDFをダウンロード"
+                    title="脚本PDFをダウンロード"
+                    style="display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; line-height: 1; box-sizing: border-box; border: 1px solid var(--border-line);"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
                   </a>
                 </div>
               </div>
@@ -147,7 +164,7 @@
 
         <nav class="detail-nav">
           <a href="../index.html">&larr; ALL WORKS</a>
-          <a href="film-02.html">NEXT: FILM 02 &rarr;</a>
+          <a href="film-02.html">CM『RITZにのせるもの選手権』 &rarr;</a>
         </nav>
       </div>
     </section>

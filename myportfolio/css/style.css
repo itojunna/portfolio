@@ -686,7 +686,7 @@ video {
 .detail-side-col {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 28px;
 }
 
 .detail-block {
@@ -702,6 +702,27 @@ video {
   color: var(--heading-navy);
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border-line);
+}
+
+/* 右カラムの見出し下線を左カラムと揃える */
+.detail-side-col .detail-heading,
+.detail-heading--borderless {
+  border-bottom: 1px solid var(--border-line);
+  padding-bottom: 8px;
+}
+
+/* 制作概要の二重線だけ解消（見出し下線を残し、リスト上線を外す） */
+.detail-heading--borderless + .spec-list {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* 本編ボックス：外枠を消して左右ラインを制作概要に合わせる */
+.detail-heading--borderless + .qr-box {
+  margin-top: 0;
+  background-color: transparent;
+  border: none;
+  padding: 4px 0 0;
 }
 
 .detail-paragraph {
@@ -738,22 +759,64 @@ video {
   line-height: 1.5;
 }
 
+.script-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.script-action-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
 .video-link-btn,
 .script-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 16px;
+  line-height: 1.35;
+  text-align: left;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #f7f2e7;
   background-color: var(--heading-navy);
-  padding: 10px 14px;
   transition: background-color 0.2s ease;
 }
 
 .video-link-btn:hover,
 .script-btn:hover {
   background-color: var(--accent);
+}
+
+.script-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  line-height: 1;
+  color: var(--heading-navy);
+  background-color: transparent;
+  border: 1px solid var(--border-line);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.script-icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: rgba(200, 75, 40, 0.06);
 }
 
 .script-sub-link {
@@ -790,3 +853,4 @@ video {
   html { scroll-behavior: auto; }
   .skill-fill { transition: none; }
 }
+
