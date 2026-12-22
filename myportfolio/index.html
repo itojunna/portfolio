@@ -3,36 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PORTFOLIO — FILM / MOTION / 3D / CODE</title>
-  <link rel="stylesheet" href="../myportfolio/css/style.css">
+  <title>PORTFOLIO — FILM / MOTION / CODE / 3D / POSTER</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!--Header-->
+  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="logo">ARCHIVE // 2026</a>
       <nav class="site-nav" aria-label="Primary Navigation">
         <a href="#film">01 FILM</a>
         <a href="#motion">02 MOTION</a>
-        <a href="#3d">03 3D</a>
-        <a href="#code">04 CODE</a>
+        <a href="#code">03 CODE</a>
+        <a href="#3d">04 3D</a>
+        <a href="#poster">05 POSTER</a>
         <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!--Hero Section-->
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-meta">
           <span>DEPARTMENT OF FILM &amp; MEDIA</span>
-          <span>REEL &amp; CODE ARCHIVE</span>
+          <span>REEL, MOTION &amp; CODE ARCHIVE</span>
         </div>
         <h1 class="hero-title">
           MOVING IMAGE,<br>
-          SPATIAL 3D &amp;<br>
+          MOTION &amp;<br>
           <span class="accent">INTERACTIVE CODE.</span>
         </h1>
         <div class="hero-visual">
@@ -43,22 +45,23 @@
       </div>
     </section>
 
-    <!--01:FILM(3Works)-->
+    <!-- 01: FILM (4 Works / 2x2 Grid, 02 & 04 swapped as full cards) -->
     <section id="film" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">[01 // 03 WORKS]</span>
-            <h2 class="section-title">VIDEO WORK</h2>
+            <span class="section-index">[01 // 04 WORKS]</span>
+            <h2 class="section-title">FILM WORK</h2>
           </div>
           <p class="section-desc">NARRATIVE, EXPERIMENTAL, AND DOCUMENTARY VIDEO PRODUCTIONS.</p>
         </div>
 
-        <div class="film-list">
+        <div class="grid-2">
+          <!-- 1枠目：FILM 01 -->
           <a href="works/film-01.html" class="card-link">
-            <article class="film-item">
+            <article class="card">
               <div class="media-placeholder ratio-video">
-                <img src="img/01film/visual.jpg" alt="MAIN VISUAL">
+                <img src="img/01film/visual.jpg" alt="ポケットに隠した、私たちの宝物 メインビジュアル" class="is-portrait">
               </div>
               <div class="work-info">
                 <div class="work-meta">
@@ -66,37 +69,39 @@
                   <span>00:04:20 // DIRECTION, EDITING</span>
                 </div>
                 <h3 class="work-title">『ポケットに隠した、私たちの宝物』- 短編映像</h3>
-                <p class="work-text">
-                  お揃いのキーホルダーをきっかけに、すれ違う２人の想いを描く。
-                </p>
+                <p class="work-text">お揃いのキーホルダーをきっかけに、すれ違う2人の想いを描く短編作品。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
           </a>
 
-          <a href="works/film-02.html" class="card-link">
-            <article class="film-item">
+          <!-- 2枠目：FILM 04（中身ごと2番目へ移動） -->
+          <a href="works/film-04.html" class="card-link">
+            <article class="card">
               <div class="media-placeholder ratio-video">
-                <img src="img/02film/visual.jpg" alt="MAIN VISUAL">
+                <img
+                  src="img/04film/visual.jpg"
+                  alt="新作短編（仮題） メインビジュアル"
+                  onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin', '<span class=\'placeholder-label\'>FILM — 04 // KEY VISUAL</span>');"
+                >
               </div>
               <div class="work-info">
                 <div class="work-meta">
-                  <span>FILM — 02</span>
-                  <span>00:06:15 // CINEMATOGRAPHY, COLOR</span>
+                  <span>FILM — 04</span>
+                  <span>00:00:00 // DIRECTION, EDITING</span>
                 </div>
-                <h3 class="work-title">『ダウト』- 1sequence 1shot</h3>
-                <p class="work-text">
-                  360°巡る視点が映し出す、カードゲームの心理的な駆け引き。
-                </p>
+                <h3 class="work-title">『新作短編（仮題）』- 映像作品</h3>
+                <p class="work-text">制作中の映像作品。完成後に本編リンクと概要を更新予定。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
           </a>
 
+          <!-- 3枠目：FILM 03 -->
           <a href="works/film-03.html" class="card-link">
-            <article class="film-item">
+            <article class="card">
               <div class="media-placeholder ratio-video">
-                <img src="img/03film/visual.png" alt="MAIN VISUAL">
+                <img src="img/03film/visual.png" alt="最後のゾンビ メイキングビジュアル">
               </div>
               <div class="work-info">
                 <div class="work-meta">
@@ -104,9 +109,25 @@
                   <span>00:03:45 // FULL PRODUCTION</span>
                 </div>
                 <h3 class="work-title">『最後のゾンビ』- メイキング</h3>
-                <p class="work-text">
-                  短編映像『最後のゾンビ』の制作プロセスを記録したメイキング映像。
-                </p>
+                <p class="work-text">短編映像の撮影設計から編集・仕上げまでの制作プロセスを記録。</p>
+                <span class="view-more">VIEW PROJECT &rarr;</span>
+              </div>
+            </article>
+          </a>
+
+          <!-- 4枠目：FILM 02（中身ごと4番目へ移動） -->
+          <a href="works/film-02.html" class="card-link">
+            <article class="card">
+              <div class="media-placeholder ratio-video">
+                <img src="img/02film/visual.jpg" alt="ダウト メインビジュアル" class="is-portrait">
+              </div>
+              <div class="work-info">
+                <div class="work-meta">
+                  <span>FILM — 02</span>
+                  <span>00:06:15 // CINEMATOGRAPHY, COLOR</span>
+                </div>
+                <h3 class="work-title">『ダウト』- 1sequence 1shot</h3>
+                <p class="work-text">360°巡る視点が映し出す、カードゲームの心理的な駆け引き。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
@@ -115,45 +136,47 @@
       </div>
     </section>
 
-    <!--02:AFTER EFFECTS(2Works)-->
+    <!-- 02: AFTER EFFECTS / MOTION (Main 2 Works) -->
     <section id="motion" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">[02 // 02 WORKS]</span>
-            <h2 class="section-title">MOTION GRAPHICS</h2>
+            <span class="section-index">[02 // 02 WORKS — MAIN]</span>
+            <h2 class="section-title">AFTER EFFECTS / MOTION</h2>
           </div>
-          <p class="section-desc">KINETIC TYPOGRAPHY AND COMPOSITING IN AFTER EFFECTS.</p>
+          <p class="section-desc">CORE MOTION GRAPHICS, KINETIC TYPOGRAPHY &amp; COMPOSITING.</p>
         </div>
 
         <div class="grid-2">
           <a href="works/ae-01.html" class="card-link">
-            <article class="card">
+            <article class="card card-featured">
               <div class="media-placeholder ratio-video">
-                <img src="../myportfolio/img/AE1/visual.jpg" alt="MAIN VISUAL">
+                <img src="img/AE1/visual.jpg" alt="キオクノ輪郭 メインビジュアル">
               </div>
               <div class="work-info">
                 <div class="work-meta">
-                  <span>AFTER EFFECTS — 01</span>
-                  <span>00:00:30</span>
+                  <span class="badge">AE — MAIN 01</span>
+                  <span>00:00:30 // COMPOSITING, TYPE</span>
                 </div>
                 <h3 class="work-title">『キオクノ輪郭』</h3>
+                <p class="work-text">残像とタイポグラフィの連動で記憶の輪郭を描いたモーション作品。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
           </a>
 
           <a href="works/ae-02.html" class="card-link">
-            <article class="card">
+            <article class="card card-featured">
               <div class="media-placeholder ratio-video">
-                <img src="../myportfolio/img/AE2/visual.png" alt="MAIN VISUAL">
+                <img src="img/AE2/visual.png" alt="星屑の収束 メインビジュアル">
               </div>
               <div class="work-info">
                 <div class="work-meta">
-                  <span>AFTER EFFECTS — 02</span>
-                  <span>00:00:45</span>
+                  <span class="badge">AE — MAIN 02</span>
+                  <span>00:00:45 // PARTICLE, CAMERA</span>
                 </div>
                 <h3 class="work-title">『星屑の収束』</h3>
+                <p class="work-text">3Dカメラワークとパーティクル演出を組み合わせた映像設計。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
@@ -162,49 +185,15 @@
       </div>
     </section>
 
-    <!--03:BLENDER-->
-    <section id="3d" class="section">
+    <!-- 03: CODE (4 Works / 2x2 Grid) -->
+    <section id="code" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">[03 // 01 WORK]</span>
-            <h2 class="section-title">3D SPACE &amp; RENDERING</h2>
-          </div>
-          <p class="section-desc">SPATIAL MODELING, SHADING, AND LIGHTING IN BLENDER.</p>
-        </div>
-
-        <div class="film-list">
-          <a href="works/blender-01.html" class="card-link">
-            <article class="film-item card-featured">
-              <div class="media-placeholder ratio-video">
-                <img src="img/blender/planetary_alignment.PNG" alt="BLENDER 3D RENDER">
-              </div>
-              <div class="work-info">
-                <div class="work-meta">
-                  <span class="badge">BLENDER — 3D</span>
-                  <span>CYCLES / EEVEE</span>
-                </div>
-                <h3 class="work-title">『Planet』</h3>
-                <p class="work-text">
-                  天文単位（AU）を基準に天体間の距離を設定し、ケプラーの法則に基づいた楕円軌道を3D空間上で再現。
-                </p>
-                <span class="view-more">VIEW PROJECT &rarr;</span>
-              </div>
-            </article>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!--04:VS CODE/CREATIVE CODING(3Works)-->
-    <section id="code" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-index">[04 // 03 WORKS]</span>
+            <span class="section-index">[03 // 04 WORKS]</span>
             <h2 class="section-title">CODE &amp; INTERACTIVE WEB</h2>
           </div>
-          <p class="section-desc">HTML, CSS, AND JAVASCRIPT EXPERIMENTS DEVELOPED IN VS CODE.</p>
+          <p class="section-desc">HTML, CSS, JAVASCRIPT &amp; CREATIVE CODING EXPERIMENTS.</p>
         </div>
 
         <div class="grid-2">
@@ -212,13 +201,12 @@
             <article class="card">
               <div class="media-placeholder ratio-browser">
                 <video
-                  src="../myportfolio/img/code01/visual.mp4"
-                  autoplay
+                  src="img/code01/visual.mp4"
                   muted
                   loop
                   playsinline
                   preload="metadata"
-                  class="card-gif"
+                  data-hover-play
                 ></video>
               </div>
               <div class="work-info">
@@ -227,9 +215,7 @@
                   <span>HTML / CSS / JS</span>
                 </div>
                 <h3 class="work-title">『Gesture 3D Object』</h3>
-                <p class="work-text">
-                  両手の握る・開く動きをトリガーに、表示される図形が変化するインタラクティブ表現の実装。
-                </p>
+                <p class="work-text">両手の開閉をトリガーに3D形状が変化するインタラクティブ実装。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
@@ -239,24 +225,21 @@
             <article class="card">
               <div class="media-placeholder ratio-browser">
                 <video
-                  src="../myportfolio/img/code02/visual.mp4"
-                  autoplay
+                  src="img/code02/visual.mp4"
                   muted
                   loop
                   playsinline
                   preload="metadata"
-                  class="code-gif-img"
+                  data-hover-play
                 ></video>
               </div>
               <div class="work-info">
                 <div class="work-meta">
                   <span>CODE — 02</span>
-                  <span>HTML / CSS / JS</span>
+                  <span>THREE.JS / JS</span>
                 </div>
                 <h3 class="work-title">『Particle』</h3>
-                <p class="work-text">
-                  20×20の格子状に配置した薄い立方体（BoxGeometry）にランダムな速度と回転値を割り当て、一定フレーム（timer_max）経過後に一斉に散らばる挙動を実装
-                </p>
+                <p class="work-text">20×20格子のBoxGeometryが一定フレーム後に一斉拡散する挙動。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
@@ -266,24 +249,42 @@
             <article class="card">
               <div class="media-placeholder ratio-browser">
                 <video
-                  src="../myportfolio/img/code03/visual.mp4"
-                  autoplay
+                  src="img/code03/visual.mp4"
                   muted
                   loop
                   playsinline
                   preload="metadata"
-                  class="code-gif-img"
+                  data-hover-play
                 ></video>
               </div>
               <div class="work-info">
                 <div class="work-meta">
                   <span>CODE — 03</span>
-                  <span>HTML / CSS</span>
+                  <span>REACT / HTML / CSS</span>
                 </div>
                 <h3 class="work-title">『三目並べ』</h3>
-                <p class="work-text">
-                  Reactで構築した三目並べの実装。
-                </p>
+                <p class="work-text">Reactで構築した状態管理・勝敗判定付きの三目並べ。</p>
+                <span class="view-more">VIEW PROJECT &rarr;</span>
+              </div>
+            </article>
+          </a>
+
+          <a href="works/code-04.html" class="card-link">
+            <article class="card">
+              <div class="media-placeholder ratio-browser">
+                <img
+                  src="img/code04/visual.png"
+                  alt="追加コード作品 プレビュー"
+                  onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin', '<span class=\'placeholder-label\'>CODE — 04 // PREVIEW</span>');"
+                >
+              </div>
+              <div class="work-info">
+                <div class="work-meta">
+                  <span>CODE — 04</span>
+                  <span>HTML / CSS / JS</span>
+                </div>
+                <h3 class="work-title">『インタラクティブ実験（仮題）』</h3>
+                <p class="work-text">実装内容や使用技術・デモ概要をここに記載してください。</p>
                 <span class="view-more">VIEW PROJECT &rarr;</span>
               </div>
             </article>
@@ -292,20 +293,93 @@
       </div>
     </section>
 
-    <!--About&Tools-->
-    <section id="about" class="section">
+    <!-- 04: 3D (1 Work) -->
+    <section id="3d" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">[04 // 01 WORK]</span>
+            <h2 class="section-title">3D SPACE &amp; RENDERING</h2>
+          </div>
+          <p class="section-desc">SPATIAL MODELING, SHADING, AND LIGHTING IN BLENDER.</p>
+        </div>
+
+        <div class="film-list">
+          <a href="works/blender-01.html" class="card-link">
+            <article class="film-item card-featured">
+              <div class="media-placeholder ratio-video">
+                <img src="img/blender/planetary_alignment.PNG" alt="Planet 3D レンダリング">
+              </div>
+              <div class="work-info">
+                <div class="work-meta">
+                  <span class="badge">BLENDER — 3D</span>
+                  <span>CYCLES / EEVEE</span>
+                </div>
+                <h3 class="work-title">『Planet』</h3>
+                <p class="work-text">天文単位（AU）を基準に距離を設定し、ケプラーの法則に基づく楕円軌道を3D空間上で再現。</p>
+                <span class="view-more">VIEW PROJECT &rarr;</span>
+              </div>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: POSTER (1 Work Only) -->
+    <section id="poster" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">[05 // 01 WORK]</span>
+            <h2 class="section-title">POSTER</h2>
+          </div>
+          <p class="section-desc">EDITORIAL LAYOUT &amp; GRAPHIC POSTER DESIGN.</p>
+        </div>
+
+        <div class="poster-showcase">
+          <a href="works/poster-01.html" class="card-link">
+            <div class="poster-frame">
+              <div class="media-placeholder ratio-poster">
+                <img
+                  src="img/poster/poster-01.jpg"
+                  alt="ポスター作品 メインビジュアル"
+                  onerror="this.remove(); this.parentElement.insertAdjacentHTML('afterbegin', '<span class=\'placeholder-label\'>POSTER — 01 // VISUAL</span>');"
+                >
+              </div>
+            </div>
+          </a>
+          <div class="work-info">
+            <div class="work-meta">
+              <span>POSTER — 01</span>
+              <span>PRINT / GRAPHIC</span>
+            </div>
+            <h3 class="poster-title">『ARCHIVE EXHIBITION POSTER（仮題）』</h3>
+            <p class="work-text">タイポグラフィと余白設計を重視したグラフィックポスター。コンセプトや意図をここに記載します。</p>
+            <ul class="spec-list">
+              <li><span>TOOLS</span><span>ILLUSTRATOR / PHOTOSHOP</span></li>
+              <li><span>FORMAT</span><span>A2 / PRINT &amp; DIGITAL</span></li>
+              <li><span>ROLE</span><span>DIRECTION / DESIGN</span></li>
+            </ul>
+            <a href="works/poster-01.html" class="view-more">VIEW PROJECT &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME (Profile Only) -->
+    <section id="about" class="section section-alt">
       <div class="container">
         <div class="about-grid">
           <div>
-            <span class="section-index">[05 // PROFILE]</span>
-            <h2 class="section-title">ABOUT &amp; TOOLS</h2>
+            <span class="section-index">[06 // ABOUT ME]</span>
+            <h2 class="section-title">ABOUT ME</h2>
           </div>
           <div class="about-content">
             <p class="about-lead">
-              FILM STUDENT EXPLORING THE INTERSECTION OF MOVING IMAGES, 3D SPATIAL DESIGN, AND FRONT-END CODE.
+              映像・After Effects・フロントエンド実装を横断する制作者。
             </p>
             <p class="work-text">
-              Dummy profile paragraph. Replace with your statement, university major background, and creative approach when ready.
+              大学での映像制作を軸に、モーショングラフィックス（After Effects）とインタラクティブ表現（HTML/CSS/JS）を掛け合わせた表現を探求しています。企画・構成から編集、実装まで一貫して担える点を強みとしています。
             </p>
             <div class="tools-grid">
               <div class="tool-box">
@@ -321,123 +395,84 @@
                 <p>VS CODE / HTML5 / CSS3 / JAVASCRIPT</p>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!--SKILL SET TABLE-->
-            <div class="skill-block">
-              <h3 class="detail-heading skill-heading">SKILL SET</h3>
-              <div class="skill-grid">
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Blender</span>
-                    <span class="skill-period">1年未満</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 1 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
+    <!-- SKILLS (Vertical Column + Animated Bar Chart) -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <span class="section-index">[07 // SKILLS]</span>
+            <h2 class="section-title">SKILLS</h2>
+            <p class="section-desc">制作経験年数と習熟度目安（スクロール時に数値・バーが連動）。</p>
+          </div>
 
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Visual Studio</span>
-                    <span class="skill-period">1年未満</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 1 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Figma</span>
-                    <span class="skill-period">1年</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 1 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">XD</span>
-                    <span class="skill-period">1年未満</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 1 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Premiere</span>
-                    <span class="skill-period">2年</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 4 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Illustrator</span>
-                    <span class="skill-period">2年</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 3 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">Photoshop</span>
-                    <span class="skill-period">2年</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 2 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
-
-                <div class="skill-card">
-                  <div class="skill-top">
-                    <span class="skill-name">After Effects</span>
-                    <span class="skill-period">2年</span>
-                  </div>
-                  <div class="skill-bars" aria-label="レベル 4 / 5">
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar is-active"></span>
-                    <span class="skill-bar"></span>
-                  </div>
-                </div>
+          <div class="skill-column-list" id="skill-bars">
+            <div class="skill-row" data-value="85">
+              <div class="skill-row-head">
+                <span class="skill-name">After Effects</span>
+                <span class="skill-meta">2年 / 主力制作・コンポジット <strong class="skill-num">0</strong>%</span>
               </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="82">
+              <div class="skill-row-head">
+                <span class="skill-name">Premiere Pro</span>
+                <span class="skill-meta">2年 / 編集・構成 <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="70">
+              <div class="skill-row-head">
+                <span class="skill-name">Illustrator</span>
+                <span class="skill-meta">2年 / グラフィック・素材 <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="62">
+              <div class="skill-row-head">
+                <span class="skill-name">Photoshop</span>
+                <span class="skill-meta">2年 / レタッチ・キービジュアル <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="55">
+              <div class="skill-row-head">
+                <span class="skill-name">HTML / CSS / JS (VS Code)</span>
+                <span class="skill-meta">1年未満 / 実装・プロトタイピング <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="45">
+              <div class="skill-row-head">
+                <span class="skill-name">Figma</span>
+                <span class="skill-meta">1年 / ワイヤー・UI設計 <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="35">
+              <div class="skill-row-head">
+                <span class="skill-name">Blender</span>
+                <span class="skill-meta">1年未満 / 空間・軌道シーン <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
+            </div>
+
+            <div class="skill-row" data-value="30">
+              <div class="skill-row-head">
+                <span class="skill-name">Adobe XD</span>
+                <span class="skill-meta">1年未満 / 基礎操作 <strong class="skill-num">0</strong>%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill"></div></div>
             </div>
           </div>
         </div>
@@ -445,12 +480,68 @@
     </section>
   </main>
 
-  <!--Footer-->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; 2026 PORTFOLIO ARCHIVE. ALL RIGHTS RESERVED.</span>
       <span>CONTACT // YOUR.EMAIL@EXAMPLE.COM</span>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const rows = document.querySelectorAll('#skill-bars .skill-row');
+      if (rows.length) {
+        const animateRow = (row) => {
+          if (row.dataset.animated) return;
+          row.dataset.animated = '1';
+
+          const target = Number(row.dataset.value || 0);
+          const fill = row.querySelector('.skill-fill');
+          const numEl = row.querySelector('.skill-num');
+
+          requestAnimationFrame(() => {
+            fill.style.width = `${target}%`;
+          });
+
+          const duration = 900;
+          const start = performance.now();
+          const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            numEl.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateRow(entry.target);
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.2 });
+          rows.forEach((r) => io.observe(r));
+        } else {
+          rows.forEach(animateRow);
+        }
+      }
+
+      document.querySelectorAll('video[data-hover-play]').forEach((video) => {
+        const card = video.closest('.card-link') || video.parentElement;
+        if (!card) return;
+        card.addEventListener('pointerenter', () => {
+          video.play().catch(() => {});
+        });
+        card.addEventListener('pointerleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
