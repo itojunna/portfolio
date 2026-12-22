@@ -908,3 +908,40 @@ video {
   html { scroll-behavior: auto; }
   .skill-fill { transition: none; }
 }
+
+.sub-qr-card {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-line);
+}
+
+.sub-qr-code {
+  width: 76px;
+  flex: 0 0 76px;
+  padding: 6px;
+}
+
+.sub-qr-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sub-qr-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--heading-navy);
+}
+
+.sub-qr-card .video-link-btn {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.7rem;
+}
