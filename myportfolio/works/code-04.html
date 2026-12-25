@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODE 04 — 3D GRID CUBE | PORTFOLIO</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /*=========================================
+       Code Detail Page (Scoped to .page-code-04)
+      =========================================*/
+    .page-code-04 .code-gif-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 16px;
+      margin-bottom: 32px;
+    }
+
+    .page-code-04 .code-gif-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #000000;
+    }
+
+    .page-code-04 .code-gif-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .page-code-04 .code-gif-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .page-code-04 .playground-wrap {
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-card);
+      margin-top: 16px;
+      margin-bottom: 48px;
+    }
+
+    .page-code-04 .playground-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-line);
+      background-color: var(--bg-alt);
+    }
+
+    .page-code-04 .code-tabs,
+    .page-code-04 .playground-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .page-code-04 .tab-btn,
+    .page-code-04 .action-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border: 1px solid var(--border-line);
+      background-color: var(--bg-card);
+      color: var(--heading-navy);
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .page-code-04 .tab-btn.active {
+      background-color: var(--heading-navy);
+      color: #fff;
+      border-color: var(--heading-navy);
+    }
+
+    .page-code-04 .action-btn.run-btn {
+      background-color: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .page-code-04 .action-btn:hover {
+      opacity: 0.85;
+    }
+
+    .page-code-04 .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media screen and (min-width: 1024px) {
+      .page-code-04 .playground-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .page-code-04 .code-pane {
+      border-bottom: 1px solid var(--border-line);
+      background-color: #18202c;
+      color: #f4f1ea;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    @media screen and (min-width: 1024px) {
+      .page-code-04 .code-pane {
+        border-bottom: none;
+        border-right: 1px solid var(--border-line);
+      }
+    }
+
+    .page-code-04 .pane-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #aeb7c4;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-code-04 .code-editor {
+      width: 100%;
+      min-height: 400px;
+      padding: 16px;
+      border: none;
+      resize: vertical;
+      background-color: #18202c;
+      color: #f4f1ea;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .page-code-04 .code-editor.hidden {
+      display: none;
+    }
+
+    .page-code-04 .preview-pane {
+      display: flex;
+      flex-direction: column;
+      background-color: #000000;
+      min-width: 0;
+    }
+
+    .page-code-04 .preview-pane .pane-label {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .page-code-04 .live-frame {
+      width: 100%;
+      min-height: 400px;
+      height: 100%;
+      border: none;
+      background-color: #000000;
+    }
+  </style>
+</head>
+<body class="page-code-04">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="logo">ARCHIVE // 2026</a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="../index.html#film">01 FILM</a>
+        <a href="../index.html#motion-3d">02 MOTION &amp; 3D</a>
+        <a href="../index.html#code">03 CODE</a>
+        <a href="../index.html#about">ABOUT</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="detail-hero">
+      <div class="container">
+        <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
+        <div class="work-meta">
+          <span>CODE — 04</span>
+          <span>THREE.JS / 3D GRID / STATS.JS</span>
+        </div>
+        <h1 class="detail-title">3D GRID CUBE</h1>
+
+        <!-- 完成形アニメーション（サイズ変更なし） -->
+        <div class="code-gif-wrap">
+          <div class="code-gif-media">
+            <video
+              class="code-gif-img"
+              src="../img/code04/『3D GRID CUBE』.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="code-gif-caption">
+            <span>CAPTURED OUTPUT // MP4 LOOP PREVIEW</span>
+            <span>THREE.JS + STATS.JS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 本文（コード＆ライブ実行 → 狙い・コンセプト＆制作概要 → 前後ナビ） -->
+    <section class="detail-body">
+      <div class="container">
+        <!-- ソースコード＆ライブ実行エリア -->
+        <div class="detail-block">
+          <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
+
+          <div class="playground-wrap">
+            <div class="playground-bar">
+              <div class="code-tabs">
+                <button type="button" class="tab-btn active" data-target="html">HTML</button>
+                <button type="button" class="tab-btn" data-target="css">CSS</button>
+                <button type="button" class="tab-btn" data-target="js">JS</button>
+              </div>
+              <div class="playground-actions">
+                <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
+                <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
+              </div>
+            </div>
+
+            <div class="playground-grid">
+              <!-- コード表示・編集側 -->
+              <div class="code-pane">
+                <div class="pane-label">
+                  <span id="currentFileLabel">index.html</span>
+                  <span>EDITABLE</span>
+                </div>
+
+                <!-- HTML -->
+                <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
+  <canvas id="mycanvas"></canvas>
+  <pre id="info"></pre>
+</div></textarea>
+
+                <!-- CSS -->
+                <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#mycanvas {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+#info {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #aaa;
+  font-family: monospace;
+  white-space: pre-wrap;
+}</textarea>
+
+                <!-- JS -->
+                <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 960;
+const height = 540;
+const CELL_NUM = 20;
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: document.querySelector("#mycanvas"),
+  antialias: true
+});
+renderer.setPixelRatio(window.devicePixelRatio || 1);
+renderer.setSize(width, height, false);
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, width / height, 1, 5000);
+camera.position.set(0, 0, 400);
+
+const container = new THREE.Group();
+scene.add(container);
+
+const geometry = new THREE.BoxGeometry(5, 5, 5);
+const material = new THREE.MeshNormalMaterial();
+
+for (let i = 0; i < CELL_NUM; i++) {
+  for (let j = 0; j < CELL_NUM; j++) {
+    for (let k = 0; k < CELL_NUM; k++) {
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.position.set(
+        10 * (i - CELL_NUM / 2),
+        10 * (j - CELL_NUM / 2),
+        10 * (k - CELL_NUM / 2)
+      );
+      container.add(mesh);
+    }
+  }
+}
+
+const stats = new Stats();
+stats.domElement.style.position = "absolute";
+stats.domElement.style.top = "10px";
+stats.domElement.style.left = "10px";
+document.body.appendChild(stats.domElement);
+
+const infoEl = document.getElementById("info");
+
+function tick() {
+  requestAnimationFrame(tick);
+
+  container.rotation.x += Math.PI / 180;
+  container.rotation.y += Math.PI / 180;
+
+  renderer.render(scene, camera);
+
+  if (infoEl) {
+    infoEl.textContent = JSON.stringify(renderer.info.render, null, 2);
+  }
+
+  stats.update();
+}
+
+tick();</textarea>
+              </div>
+
+              <!-- 実行結果プレビュー側 -->
+              <div class="preview-pane">
+                <div class="pane-label">
+                  <span>LIVE OUTPUT</span>
+                  <span>SANDBOXED IFRAME</span>
+                </div>
+                <iframe
+                  id="livePreview"
+                  class="live-frame"
+                  title="Live Code Output"
+                  sandbox="allow-scripts allow-same-origin"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 解説・仕様（コードの下に配置） -->
+        <div class="detail-grid">
+          <div class="detail-main-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">狙い・コンセプト</h2>
+              <p class="detail-paragraph">
+                3D格子状に配置した立方体群を回転させ、描画負荷とフレームレートをリアルタイムで検証する演習。CELL_NUM を変更して「RUN ▶」を押すと、密度とパフォーマンスの変化を体感できる。<br>
+                <code>CELL_NUM</code> を書き換えて「RUN ▶」を押すと密度の変化を試せる。
+              </p>
+            </div>
+          </div>
+
+          <aside class="detail-side-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">制作概要</h2>
+              <ul class="spec-list">
+                <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
+                <li><span>LIBRARY</span><span>THREE.JS / STATS.JS</span></li>
+                <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 前後の作品ナビ -->
+        <nav class="detail-nav" aria-label="Project Navigation">
+          <a href="../index.html#code">&larr; ALL CODE WORKS</a>
+          <a href="code-05.html">NEXT: CODE 05 &rarr;</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 PORTFOLIO ARCHIVE. ALL RIGHTS RESERVED.</span>
+      <span>CONTACT // YOUR.EMAIL@EXAMPLE.COM</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const editors = {
+      html: document.getElementById('code-html'),
+      css: document.getElementById('code-css'),
+      js: document.getElementById('code-js')
+    };
+    const fileNames = {
+      html: 'index.html',
+      css: 'style.css',
+      js: 'script.js'
+    };
+    const currentFileLabel = document.getElementById('currentFileLabel');
+    const livePreview = document.getElementById('livePreview');
+    const runBtn = document.getElementById('runBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    let activeLang = 'html';
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeLang = tab.dataset.target;
+        currentFileLabel.textContent = fileNames[activeLang];
+
+        Object.keys(editors).forEach(key => {
+          editors[key].classList.toggle('hidden', key !== activeLang);
+        });
+      });
+    });
+
+    function runCode() {
+      const html = editors.html.value;
+      const css = editors.css.value;
+      const js = editors.js.value.replace(/<\/script>/gi, '<\\/script>');
+
+      const srcDoc = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>${css}<\/style>
+<\/head>
+<body>
+  ${html}
+  <div id="runner-error" style="color:#ff6b6b;font-family:monospace;font-size:12px;padding:8px 12px;white-space:pre-wrap;"><\/div>
+  <script>
+    (function () {
+      const errBox = document.getElementById("runner-error");
+      function showError(msg) {
+        if (errBox) errBox.textContent += msg + "\\n";
+      }
+      window.addEventListener("error", function (e) {
+        showError("Error: " + (e.message || e));
+      });
+
+      function loadScript(src, callback) {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = callback;
+        s.onerror = function () {
+          showError("スクリプトの読み込みに失敗しました: " + src);
+        };
+        document.body.appendChild(s);
+      }
+
+      loadScript("https://unpkg.com/three@0.137.4/build/three.min.js", function () {
+        loadScript("https://unpkg.com/stats.js@0.17.0/build/stats.min.js", function () {
+          try {
+            ${js}
+          } catch (e) {
+            showError("実行エラー: " + e.message);
+          }
+        });
+      });
+    })();
+  <\/script>
+<\/body>
+<\/html>`;
+
+      livePreview.srcdoc = srcDoc;
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editors[activeLang].value);
+        const originalText = copyBtn.textContent;
+        copyBtn.textContent = 'COPIED!';
+        setTimeout(() => {
+          copyBtn.textContent = originalText;
+        }, 1500);
+      } catch (err) {
+        alert('コピーに失敗しました');
+      }
+    });
+
+    runBtn.addEventListener('click', runCode);
+    runCode();
+  </script>
+</body>
+</html>
+```
