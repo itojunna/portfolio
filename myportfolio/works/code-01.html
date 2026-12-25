@@ -3,50 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE 01 — GESTURE 3D OBJECT</title>
+  <title>CODE 01 — GESTURE 3D OBJECT | PORTFOLIO</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /*=========================================
-       Code Detail Page: Preview & Live Runner
+       Code Detail Page (Scoped to .page-code-01)
       =========================================*/
-    .code-gif-wrap {
+    .page-code-01 .code-gif-wrap {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
       padding: 16px;
       margin-bottom: 32px;
     }
 
-    .code-gif-media {
+    .page-code-01 .code-gif-media {
       width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background-color: #111111;
     }
 
-    .code-gif-img {
+    .page-code-01 .code-gif-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .code-gif-caption {
+    .page-code-01 .code-gif-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-top: 10px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    .playground-wrap {
+    .page-code-01 .playground-wrap {
       border: 1px solid var(--border-line);
       background-color: var(--bg-card);
+      margin-top: 16px;
       margin-bottom: 48px;
     }
 
-    .playground-bar {
+    .page-code-01 .playground-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -57,13 +59,14 @@
       background-color: var(--bg-alt);
     }
 
-    .code-tabs {
+    .page-code-01 .code-tabs,
+    .page-code-01 .playground-actions {
       display: flex;
       gap: 8px;
     }
 
-    .tab-btn,
-    .action-btn {
+    .page-code-01 .tab-btn,
+    .page-code-01 .action-btn {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 700;
@@ -73,52 +76,53 @@
       background-color: var(--bg-card);
       color: var(--heading-navy);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
-    .tab-btn.active {
+    .page-code-01 .tab-btn.active {
       background-color: var(--heading-navy);
       color: #fff;
       border-color: var(--heading-navy);
     }
 
-    .action-btn.run-btn {
+    .page-code-01 .action-btn.run-btn {
       background-color: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .action-btn:hover {
+    .page-code-01 .action-btn:hover {
       opacity: 0.85;
     }
 
-    .playground-grid {
+    .page-code-01 .playground-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
     }
 
     @media screen and (min-width: 1024px) {
-      .playground-grid {
+      .page-code-01 .playground-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
 
-    .code-pane {
+    .page-code-01 .code-pane {
       border-bottom: 1px solid var(--border-line);
       background-color: #18202c;
       color: #f4f1ea;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     @media screen and (min-width: 1024px) {
-      .code-pane {
+      .page-code-01 .code-pane {
         border-bottom: none;
         border-right: 1px solid var(--border-line);
       }
     }
 
-    .pane-label {
+    .page-code-01 .pane-label {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.08em;
@@ -129,7 +133,7 @@
       justify-content: space-between;
     }
 
-    .code-editor {
+    .page-code-01 .code-editor {
       width: 100%;
       min-height: 400px;
       padding: 16px;
@@ -141,25 +145,27 @@
       font-size: 0.8rem;
       line-height: 1.6;
       outline: none;
+      box-sizing: border-box;
     }
 
-    .code-editor.hidden {
+    .page-code-01 .code-editor.hidden {
       display: none;
     }
 
-    .preview-pane {
+    .page-code-01 .preview-pane {
       display: flex;
       flex-direction: column;
       background-color: #111111;
+      min-width: 0;
     }
 
-    .preview-pane .pane-label {
+    .page-code-01 .preview-pane .pane-label {
       background-color: var(--bg-card);
       color: var(--text-muted);
       border-bottom: 1px solid var(--border-line);
     }
 
-    .live-frame {
+    .page-code-01 .live-frame {
       width: 100%;
       min-height: 400px;
       height: 100%;
@@ -168,9 +174,9 @@
     }
   </style>
 </head>
-<body>
+<body class="page-code-01">
 
-  <!--Header-->
+  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
@@ -184,7 +190,7 @@
   </header>
 
   <main>
-    <!--Hero-->
+    <!-- Hero -->
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
@@ -194,7 +200,7 @@
         </div>
         <h1 class="detail-title">GESTURE 3D OBJECT</h1>
 
-        <!--完成形アニメーション-->
+        <!-- 完成形アニメーション（サイズ変更なし） -->
         <div class="code-gif-wrap">
           <div class="code-gif-media">
             <video
@@ -212,51 +218,53 @@
             <span>WEBCAM + 3D INTERACTION</span>
           </div>
         </div>
+      </div>
+    </section>
 
-
-
-    <!--ソースコード＆ライブ実行エリア-->
+    <!-- 本文（コード＆ライブ実行 → 狙い・コンセプト＆制作概要 → 前後ナビ） -->
     <section class="detail-body">
       <div class="container">
-        <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
+        <!-- ソースコード＆ライブ実行エリア -->
+        <div class="detail-block">
+          <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
 
-        <div class="playground-wrap">
-          <div class="playground-bar">
-            <div class="code-tabs">
-              <button type="button" class="tab-btn active" data-target="html">HTML</button>
-              <button type="button" class="tab-btn" data-target="css">CSS</button>
-              <button type="button" class="tab-btn" data-target="js">JS</button>
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
-              <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
-            </div>
-          </div>
-
-          <div class="playground-grid">
-            <!--コード表示・編集側-->
-            <div class="code-pane">
-              <div class="pane-label">
-                <span id="currentFileLabel">index.html</span>
-                <span>EDITABLE</span>
+          <div class="playground-wrap">
+            <div class="playground-bar">
+              <div class="code-tabs">
+                <button type="button" class="tab-btn active" data-target="html">HTML</button>
+                <button type="button" class="tab-btn" data-target="css">CSS</button>
+                <button type="button" class="tab-btn" data-target="js">JS</button>
               </div>
-
-            <!--HTML-->
-              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
-                <div id="container">
-                  <video id="video" autoplay playsinline muted></video>
-                  <canvas id="three-canvas"></canvas>
-                </div>
-                
-                <div class="info">
-                  手の形を変えると3Dオブジェクトが変化します。<br>✊🏻 <b>手を握る（グー）</b>：球体 ✌🏻 <b>人差し指を立てる</b>：三角錐 ✋🏻 <b>手を開く（パー）</b>：立方体<br>
-                  <div id="status" class="badge">認識中</div>
-                </div>
+              <div class="playground-actions">
+                <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
+                <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
               </div>
-            </textarea>
+            </div>
 
-            <!--CSS-->
-            <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
+            <div class="playground-grid">
+              <!-- コード表示・編集側 -->
+              <div class="code-pane">
+                <div class="pane-label">
+                  <span id="currentFileLabel">index.html</span>
+                  <span>EDITABLE</span>
+                </div>
+
+                <!-- HTML -->
+                <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
+  <div id="container">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="three-canvas"></canvas>
+  </div>
+
+  <div class="info">
+    手の形を変えると3Dオブジェクトが変化します。<br>
+    ✊🏻 <b>手を握る（グー）</b>：球体 ✌🏻 <b>人差し指を立てる</b>：三角錐 ✋🏻 <b>手を開く（パー）</b>：立方体<br>
+    <div id="status" class="badge">認識中</div>
+  </div>
+</div></textarea>
+
+                <!-- CSS -->
+                <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
   margin: 0;
   background: #111;
   color: #fff;
@@ -273,7 +281,6 @@
   box-sizing: border-box;
 }
 
-/* カメラ映像と3Dcanvasを重ね合わせるコンテナ */
 #container {
   position: relative;
   width: 640px;
@@ -285,9 +292,8 @@
   background: #000;
 }
 
-/* カメラ映像 */
 #video {
-  transform: scaleX(-1); /* 左右反転 */
+  transform: scaleX(-1);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -297,15 +303,14 @@
   display: block;
 }
 
-/* 3D描画用のcanvas */
 #three-canvas {
-  transform: scaleX(-1); /* 映像の反転に合わせる */
+  transform: scaleX(-1);
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none; /* マウス操作を透過 */
+  pointer-events: none;
 }
 
 .info {
@@ -326,11 +331,10 @@
   margin-top: 8px;
 }</textarea>
 
-              <!-- JS -->
-              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 640;
+                <!-- JS -->
+                <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 640;
 const height = 480;
 
-// --- Three.jsの初期設定 ---
 const canvasElement = document.querySelector("#three-canvas");
 const renderer = new THREE.WebGLRenderer({
   canvas: canvasElement,
@@ -340,12 +344,10 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setPixelRatio(window.devicePixelRatio || 1);
 renderer.setSize(width, height, false);
 
-// シーンとカメラの準備
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(45, width / height, 1, 1000);
 camera.position.set(0, 0, 800);
 
-// --- 3種類のジオメトリを作成 ---
 const cubeGeo = new THREE.BoxGeometry(160, 160, 160);
 const sphereGeo = new THREE.SphereGeometry(100, 32, 32);
 const coneGeo = new THREE.ConeGeometry(100, 180, 32);
@@ -367,7 +369,6 @@ scene.add(coneMesh);
 let currentShape = "none";
 let targetPos = { x: 0, y: 0 };
 
-// --- カメラの取得 ---
 const video = document.getElementById("video");
 const statusEl = document.getElementById("status");
 
@@ -387,7 +388,6 @@ if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
   statusEl.innerText = "この環境ではカメラが使えません";
 }
 
-// --- MediaPipe Handsによるジェスチャー判定 ---
 if (typeof Hands !== "undefined") {
   const hands = new Hands({
     locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
@@ -405,9 +405,6 @@ if (typeof Hands !== "undefined") {
 
     if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
       const lm = results.multiHandLandmarks[0];
-
-      // 手の中心付近（中指付け根 lm[9]）に合わせて3Dオブジェクトの位置を更新
-      // canvasは scaleX(-1) で反転しているため、xは反転向きにマッピング
       targetPos.x = (0.5 - lm[9].x) * 420;
       targetPos.y = (0.5 - lm[9].y) * 300;
 
@@ -459,7 +456,6 @@ if (typeof Hands !== "undefined") {
   }
 }
 
-// --- 毎フレームの描画・イージング・アニメーションループ ---
 function tick() {
   requestAnimationFrame(tick);
 
@@ -491,43 +487,50 @@ function tick() {
 }
 
 tick();</textarea>
-            </div>
-
-        <!--実行結果プレビュー側-->
-            <div class="preview-pane">
-              <div class="pane-label">
-                <span>LIVE OUTPUT</span>
-                <span>SANDBOXED IFRAME</span>
               </div>
-              <iframe
-                id="livePreview"
-                class="live-frame"
-                title="Live Code Output"
-                sandbox="allow-scripts allow-same-origin"
-                allow="camera"></iframe>
+
+              <!-- 実行結果プレビュー側 -->
+              <div class="preview-pane">
+                <div class="pane-label">
+                  <span>LIVE OUTPUT</span>
+                  <span>SANDBOXED IFRAME</span>
+                </div>
+                <iframe
+                  id="livePreview"
+                  class="live-frame"
+                  title="Live Code Output"
+                  sandbox="allow-scripts allow-same-origin"
+                  allow="camera"></iframe>
+              </div>
             </div>
           </div>
         </div>
 
-        <!--解説・仕様-->
+        <!-- 解説・仕様（コードの下に配置） -->
         <div class="detail-grid">
-          <div>
-            <h2 class="detail-heading">狙い・コンセプト</h2>
-            <p class="detail-paragraph">
-              MediaPipe Handsで検出した指の開き具合からジェスチャーを判定し、Three.jsのメッシュのスケールをイージングで切り替えるインタラクティブ表現を実装。<br>コードの編集や「RUN ▶」での再実行も可能。
-            </p>
+          <div class="detail-main-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">狙い・コンセプト</h2>
+              <p class="detail-paragraph">
+                MediaPipe Handsで検出した指の開き具合からジェスチャーを判定し、Three.jsのメッシュのスケールをイージングで切り替えるインタラクティブ表現を実装。<br>
+                コードの編集や「RUN ▶」での再実行も可能。
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 class="detail-heading">制作概要</h2>
-            <ul class="spec-list">
-              <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
-              <li><span>LIBRARY</span><span>THREE.JS / MEDIAPIPE HANDS</span></li>
-              <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
-            </ul>
-          </div>
+
+          <aside class="detail-side-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">制作概要</h2>
+              <ul class="spec-list">
+                <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
+                <li><span>LIBRARY</span><span>THREE.JS / MEDIAPIPE HANDS</span></li>
+                <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
+              </ul>
+            </div>
+          </aside>
         </div>
 
-        <!--前後の作品ナビ-->
+        <!-- 前後の作品ナビ -->
         <nav class="detail-nav" aria-label="Project Navigation">
           <a href="../index.html#code">&larr; ALL CODE WORKS</a>
           <a href="code-02.html">NEXT: CODE 02 &rarr;</a>
@@ -561,7 +564,6 @@ tick();</textarea>
     const copyBtn = document.getElementById('copyBtn');
     let activeLang = 'html';
 
-    //タブ切り替え
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
         tabs.forEach(t => t.classList.remove('active'));
@@ -575,7 +577,6 @@ tick();</textarea>
       });
     });
 
-    //外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
@@ -631,7 +632,6 @@ tick();</textarea>
       livePreview.srcdoc = srcDoc;
     }
 
-    //コピーボタン
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(editors[activeLang].value);
@@ -646,8 +646,6 @@ tick();</textarea>
     });
 
     runBtn.addEventListener('click', runCode);
-
-    //初期表示時に1回実行
     runCode();
   </script>
 </body>

@@ -3,50 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CODE 01 — PARTICLE EXERCISE</title>
+  <title>CODE 01 — PARTICLE EXERCISE | PORTFOLIO</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     /*=========================================
-       Code Detail Page: Preview & Live Runner
+       Code Detail Page (Scoped to .page-code-02)
       =========================================*/
-    .code-gif-wrap {
+    .page-code-02 .code-gif-wrap {
       background-color: var(--bg-card);
       border: 1px solid var(--border-line);
       padding: 16px;
       margin-bottom: 32px;
     }
 
-    .code-gif-media {
+    .page-code-02 .code-gif-media {
       width: 100%;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       background-color: #000000;
     }
 
-    .code-gif-img {
+    .page-code-02 .code-gif-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .code-gif-caption {
+    .page-code-02 .code-gif-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       margin-top: 10px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    .playground-wrap {
+    .page-code-02 .playground-wrap {
       border: 1px solid var(--border-line);
       background-color: var(--bg-card);
+      margin-top: 16px;
       margin-bottom: 48px;
     }
 
-    .playground-bar {
+    .page-code-02 .playground-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -57,13 +59,14 @@
       background-color: var(--bg-alt);
     }
 
-    .code-tabs {
+    .page-code-02 .code-tabs,
+    .page-code-02 .playground-actions {
       display: flex;
       gap: 8px;
     }
 
-    .tab-btn,
-    .action-btn {
+    .page-code-02 .tab-btn,
+    .page-code-02 .action-btn {
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 700;
@@ -73,52 +76,53 @@
       background-color: var(--bg-card);
       color: var(--heading-navy);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
     }
 
-    .tab-btn.active {
+    .page-code-02 .tab-btn.active {
       background-color: var(--heading-navy);
       color: #fff;
       border-color: var(--heading-navy);
     }
 
-    .action-btn.run-btn {
+    .page-code-02 .action-btn.run-btn {
       background-color: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
 
-    .action-btn:hover {
+    .page-code-02 .action-btn:hover {
       opacity: 0.85;
     }
 
-    .playground-grid {
+    .page-code-02 .playground-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
     }
 
     @media screen and (min-width: 1024px) {
-      .playground-grid {
+      .page-code-02 .playground-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
 
-    .code-pane {
+    .page-code-02 .code-pane {
       border-bottom: 1px solid var(--border-line);
       background-color: #18202c;
       color: #f4f1ea;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     @media screen and (min-width: 1024px) {
-      .code-pane {
+      .page-code-02 .code-pane {
         border-bottom: none;
         border-right: 1px solid var(--border-line);
       }
     }
 
-    .pane-label {
+    .page-code-02 .pane-label {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.08em;
@@ -129,7 +133,7 @@
       justify-content: space-between;
     }
 
-    .code-editor {
+    .page-code-02 .code-editor {
       width: 100%;
       min-height: 400px;
       padding: 16px;
@@ -141,25 +145,27 @@
       font-size: 0.8rem;
       line-height: 1.6;
       outline: none;
+      box-sizing: border-box;
     }
 
-    .code-editor.hidden {
+    .page-code-02 .code-editor.hidden {
       display: none;
     }
 
-    .preview-pane {
+    .page-code-02 .preview-pane {
       display: flex;
       flex-direction: column;
       background-color: #000000;
+      min-width: 0;
     }
 
-    .preview-pane .pane-label {
+    .page-code-02 .preview-pane .pane-label {
       background-color: var(--bg-card);
       color: var(--text-muted);
       border-bottom: 1px solid var(--border-line);
     }
 
-    .live-frame {
+    .page-code-02 .live-frame {
       width: 100%;
       min-height: 400px;
       height: 100%;
@@ -168,9 +174,9 @@
     }
   </style>
 </head>
-<body>
+<body class="page-code-02">
 
-  <!--Header-->
+  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a href="../index.html" class="logo">ARCHIVE // 2026</a>
@@ -184,7 +190,7 @@
   </header>
 
   <main>
-    <!--Hero-->
+    <!-- Hero -->
     <section class="detail-hero">
       <div class="container">
         <a href="../index.html#code" class="back-link">&larr; BACK TO 03 CODE</a>
@@ -194,7 +200,7 @@
         </div>
         <h1 class="detail-title">『Particle』</h1>
 
-        <!--完成形GIFアニメーション -->
+        <!-- 完成形アニメーション（サイズ変更なし） -->
         <div class="code-gif-wrap">
           <div class="code-gif-media">
             <video
@@ -209,47 +215,49 @@
           </div>
           <div class="code-gif-caption">
             <span>CAPTURED OUTPUT // MP4 LOOP PREVIEW</span>
-            <span>WEBCAM + 3D INTERACTION</span>
+            <span>PARTICLE + STATS.JS</span>
           </div>
         </div>
+      </div>
+    </section>
 
-
-    <!--ソースコード＆ライブ実行エリア-->
+    <!-- 本文（コード＆ライブ実行 → 狙い・コンセプト＆制作概要 → 前後ナビ） -->
     <section class="detail-body">
       <div class="container">
-        <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
+        <!-- ソースコード＆ライブ実行エリア -->
+        <div class="detail-block">
+          <h2 class="detail-heading">[SOURCE CODE &amp; LIVE EXECUTION]</h2>
 
-        <div class="playground-wrap">
-          <div class="playground-bar">
-            <div class="code-tabs">
-              <button type="button" class="tab-btn active" data-target="html">HTML</button>
-              <button type="button" class="tab-btn" data-target="css">CSS</button>
-              <button type="button" class="tab-btn" data-target="js">JS</button>
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
-              <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
-            </div>
-          </div>
-
-          <div class="playground-grid">
-            <!--コード表示・編集側-->
-            <div class="code-pane">
-              <div class="pane-label">
-                <span id="currentFileLabel">index.html</span>
-                <span>EDITABLE</span>
+          <div class="playground-wrap">
+            <div class="playground-bar">
+              <div class="code-tabs">
+                <button type="button" class="tab-btn active" data-target="html">HTML</button>
+                <button type="button" class="tab-btn" data-target="css">CSS</button>
+                <button type="button" class="tab-btn" data-target="js">JS</button>
               </div>
-
-              <!--HTML-->
-              <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
-                <h2 class="title">Particle演習</h2>
-                <canvas id="mycanvas"></canvas>
-                <pre id="info"></pre>
+              <div class="playground-actions">
+                <button type="button" class="action-btn" id="copyBtn">COPY CODE</button>
+                <button type="button" class="action-btn run-btn" id="runBtn">RUN &#9654;</button>
               </div>
-            </textarea>
+            </div>
 
-            <!--CSS-->
-              <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
+            <div class="playground-grid">
+              <!-- コード表示・編集側 -->
+              <div class="code-pane">
+                <div class="pane-label">
+                  <span id="currentFileLabel">index.html</span>
+                  <span>EDITABLE</span>
+                </div>
+
+                <!-- HTML -->
+                <textarea id="code-html" class="code-editor" spellcheck="false"><div class="stage">
+  <h2 class="title">Particle演習</h2>
+  <canvas id="mycanvas"></canvas>
+  <pre id="info"></pre>
+</div></textarea>
+
+                <!-- CSS -->
+                <textarea id="code-css" class="code-editor hidden" spellcheck="false">body {
   margin: 0;
   background: #000;
   color: #fff;
@@ -289,8 +297,8 @@
   font-family: monospace;
 }</textarea>
 
-              <!-- JS -->
-              <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 960;
+                <!-- JS -->
+                <textarea id="code-js" class="code-editor hidden" spellcheck="false">const width = 960;
 const height = 540;
 
 const canvasEl = document.querySelector("#mycanvas");
@@ -378,42 +386,49 @@ function tick() {
 }
 
 tick();</textarea>
-            </div>
-
-            <!--実行結果プレビュー側-->
-            <div class="preview-pane">
-              <div class="pane-label">
-                <span>LIVE OUTPUT</span>
-                <span>SANDBOXED IFRAME</span>
               </div>
-              <iframe
-                id="livePreview"
-                class="live-frame"
-                title="Live Code Output"
-                sandbox="allow-scripts allow-same-origin"></iframe>
+
+              <!-- 実行結果プレビュー側 -->
+              <div class="preview-pane">
+                <div class="pane-label">
+                  <span>LIVE OUTPUT</span>
+                  <span>SANDBOXED IFRAME</span>
+                </div>
+                <iframe
+                  id="livePreview"
+                  class="live-frame"
+                  title="Live Code Output"
+                  sandbox="allow-scripts allow-same-origin"></iframe>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 解説・仕様-->
+        <!-- 解説・仕様（コードの下に配置） -->
         <div class="detail-grid">
-          <div>
-            <h2 class="detail-heading">狙い・コンセプト</h2>
-            <p class="detail-paragraph">
-              20×20の格子状に配置した薄い立方体（BoxGeometry）にランダムな速度と回転値を割り当て、一定フレーム（timer_max）経過後に一斉に散らばる挙動を実装。`CELL_NUM` や `timer_max` を書き換えて「RUN ▶」を押すと挙動の変化を確認できる。<br>コードの編集や「RUN ▶」での再実行ができる。
-            </p>
+          <div class="detail-main-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">狙い・コンセプト</h2>
+              <p class="detail-paragraph">
+                20×20の格子状に配置した薄い立方体（BoxGeometry）にランダムな速度と回転値を割り当て、一定フレーム（timer_max）経過後に一斉に散らばる挙動を実装。<code>CELL_NUM</code> や <code>timer_max</code> を書き換えて「RUN ▶」を押すと挙動の変化を確認できる。<br>
+                コードの編集や「RUN ▶」での再実行ができる。
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 class="detail-heading">制作概要</h2>
-            <ul class="spec-list">
-              <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
-              <li><span>LIBRARY</span><span>THREE.JS / STATS.JS</span></li>
-              <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
-            </ul>
-          </div>
+
+          <aside class="detail-side-col">
+            <div class="detail-block">
+              <h2 class="detail-heading">制作概要</h2>
+              <ul class="spec-list">
+                <li><span>ROLE</span><span>DESIGN &amp; FRONT-END CODE</span></li>
+                <li><span>LIBRARY</span><span>THREE.JS / STATS.JS</span></li>
+                <li><span>LANGUAGE</span><span>HTML5 / CSS3 / VANILLA JS</span></li>
+              </ul>
+            </div>
+          </aside>
         </div>
 
-        <!--前後の作品ナビ-->
+        <!-- 前後の作品ナビ -->
         <nav class="detail-nav" aria-label="Project Navigation">
           <a href="../index.html#code">&larr; ALL CODE WORKS</a>
           <a href="code-02.html">NEXT: CODE 02 &rarr;</a>
@@ -461,7 +476,7 @@ tick();</textarea>
       });
     });
 
-    //外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
+    // 外部スクリプトを順番に読み込んでからユーザーJSを実行するヘルパー
     function runCode() {
       const html = editors.html.value;
       const css = editors.css.value;
@@ -514,7 +529,7 @@ tick();</textarea>
       livePreview.srcdoc = srcDoc;
     }
 
-    //コピーボタン
+    // コピーボタン
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(editors[activeLang].value);
@@ -530,7 +545,7 @@ tick();</textarea>
 
     runBtn.addEventListener('click', runCode);
 
-    //初期表示時に1回実行
+    // 初期表示時に1回実行
     runCode();
   </script>
 </body>
